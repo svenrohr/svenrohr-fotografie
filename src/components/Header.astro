@@ -1,37 +1,29 @@
 ---
+import Img from './Img.astro';
 import { url } from '../data/url';
-import { SITE } from '../data/site';
+import logo from '../assets/site/logo.png';
 const nav = [
-  { href: '/', label: 'Home' },
   { href: '/portfolio/', label: 'Portfolio' },
   { href: '/uber-mich/', label: 'Über mich' },
   { href: '/leistungen/', label: 'Leistungen' },
   { href: '/faq/', label: 'FAQ' },
-  { href: '/kontakt/', label: 'Kontakt' },
 ];
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
-const active = (h: string) => (h === '/' ? path === '/' : path.startsWith(h)) ? 'page' : undefined;
 ---
 <header class="header" data-header>
   <div class="header-inner wrap">
-    <a href={url('/')} class="logo" aria-label="Sven Rohr Fotografie – Startseite"><span class="logo-mark" aria-hidden="true">S</span>Sven Rohr</a>
-    <div class="nav-right">
-      <button class="nav-cell" data-menu aria-expanded="false" aria-controls="menu-drop">Menü <span class="lines" aria-hidden="true"><i></i><i></i></span></button>
-      <a class="nav-cell contact" href={url('/kontakt/')}>Kontakt</a>
-    </div>
+    <a href={url('/')} class="logo" aria-label="Sven Rohr Fotografie – Startseite">
+      <Img src={logo} alt="Sven Rohr Fotografie" widths={[260]} sizes="140px" loading="eager" />
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      {nav.map((n) => <a href={url(n.href)} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      <a class="btn" href={url('/kontakt/')}>Shooting buchen</a>
+    </nav>
+    <button class="burger" data-burger aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
-  <nav class="menu-drop" id="menu-drop" aria-label="Hauptnavigation">
-    {nav.map((n, i) => <a href={url(n.href)} aria-current={active(n.href)}>{n.label}<span>0{i + 1}</span></a>)}
-    <div class="social">
-      <a href={SITE.instagram} target="_blank" rel="me noopener">Instagram</a>
-      <a href={SITE.linkedin} target="_blank" rel="me noopener">LinkedIn</a>
-    </div>
-  </nav>
 </header>
 <script>
   const h = document.querySelector('[data-header]')!;
-  const b = document.querySelector('[data-menu]')!;
+  const b = document.querySelector('[data-burger]')!;
   b.addEventListener('click', () => b.setAttribute('aria-expanded', String(h.classList.toggle('open'))));
-  document.addEventListener('click', (e) => { if (!h.contains(e.target as Node)) { h.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); } });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') h.classList.remove('open'); });
 </script>

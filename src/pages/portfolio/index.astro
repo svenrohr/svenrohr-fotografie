@@ -23,7 +23,7 @@ const gallery = {
     <p>Sport, Portraits, Fahrzeuge, Landschaften und Städte – eine Auswahl meiner Arbeiten seit 2020.</p>
   </section>
   <section class="wrap" style="padding-bottom: clamp(70px, 9vw, 130px)">
-    <div class="projects">
+    <div class="projects two">
       {PROJECTS.map((p) => (
         <a class="card reveal" href={url(`/portfolio/${p.slug}/`)}>
           <div class="card-img"><Img src={p.cover.src} alt={p.cover.alt} sizes="(max-width: 760px) 100vw, 50vw" /></div>
