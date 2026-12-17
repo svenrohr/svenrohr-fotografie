@@ -3,9 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import { SITE } from '../data/site';
 ---
 <Layout title="Datenschutz" description="Datenschutzerklärung von Sven Rohr Fotografie." noindex>
-  <section class="page-hero">
-    <div class="container narrow prose">
-      <h1>Datenschutz&shy;erklärung</h1>
+  <section class="page-head wrap" style="padding-bottom: clamp(70px, 9vw, 130px)">
+    <div class="prose">
+      <h1 style="margin-bottom:30px">Datenschutz&shy;erklärung</h1>
       <p>Verantwortlich für die Datenbearbeitung auf dieser Website ist {SITE.person}, {SITE.street}, {SITE.zip} {SITE.city}, <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Diese Erklärung richtet sich nach dem Schweizer Datenschutzgesetz (DSG).</p>
       <h2>Hosting</h2>
       <p>Diese Website wird über GitHub Pages (GitHub Inc., USA) bereitgestellt. Beim Aufruf der Seite werden technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit des Zugriffs sowie Browserinformationen durch den Hoster verarbeitet, um die Website auszuliefern und deren Sicherheit zu gewährleisten.</p>

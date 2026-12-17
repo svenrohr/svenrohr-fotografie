@@ -3,9 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import { SITE } from '../data/site';
 ---
 <Layout title="Impressum" description="Impressum von Sven Rohr Fotografie, Scherz AG." noindex>
-  <section class="page-hero">
-    <div class="container narrow prose">
-      <h1>Impressum</h1>
+  <section class="page-head wrap" style="padding-bottom: clamp(70px, 9vw, 130px)">
+    <div class="prose">
+      <h1 style="margin-bottom:30px">Impressum</h1>
       <p>{SITE.person}<br />{SITE.street}<br />{SITE.zip} {SITE.city}<br />Schweiz</p>
       <p>E-Mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
       <h2>Urheberrecht</h2>

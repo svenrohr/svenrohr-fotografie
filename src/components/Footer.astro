@@ -1,25 +1,44 @@
 ---
+import { Image } from 'astro:assets';
 import { SITE } from '../data/site';
 import { url } from '../data/url';
+import Marquee from './Marquee.astro';
+import { PORTFOLIO } from '../data/portfolio';
+const ctaImg = PORTFOLIO[11].src;
 ---
-<footer class="site-footer">
-  <div class="container footer-grid">
-    <div>
-      <p class="brand-name">Sven Rohr</p>
-      <p class="muted">Fotograf in {SITE.city}, Kanton {SITE.region}.<br />Portrait · Hochzeit · Event · Sport · Konzert · Fahrzeug</p>
-    </div>
-    <address>
-      {SITE.person}<br />
-      {SITE.street}<br />
-      {SITE.zip} {SITE.city}<br />
-      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-    </address>
-    <div class="footer-links">
-      <a href={SITE.instagram} rel="me noopener" target="_blank">Instagram</a>
-      <a href={SITE.linkedin} rel="me noopener" target="_blank">LinkedIn</a>
-      <a href={url('/impressum/')}>Impressum</a>
-      <a href={url('/datenschutz/')}>Datenschutz</a>
+<footer class="dark">
+  <div style="padding-top: clamp(60px, 8vw, 120px)">
+    <Marquee variant="yellow" items={["Let's shoot", 'Shooting buchen', 'Fotograf im Aargau']} speed="30s" />
+  </div>
+  <div class="wrap" style="padding-top: 50px">
+    <div class="cta">
+      <Image src={ctaImg} alt="" widths={[800, 1600]} sizes="100vw" />
+      <div class="inner">
+        <h2>Lass uns Bilder schaffen, die bleiben</h2>
+        <a class="btn solid-white" href={url('/kontakt/')}>Shooting anfragen</a>
+      </div>
     </div>
   </div>
-  <div class="container copyright">© {new Date().getFullYear()} {SITE.name}. Alle Rechte vorbehalten.</div>
+  <div class="footer wrap">
+    <div class="footer-cols">
+      <div><h4>Schreib mir</h4><a class="mail" href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
+      <div><h4>Standort</h4><p>{SITE.street}, {SITE.zip} {SITE.city},<br />Kanton {SITE.region}, Schweiz</p></div>
+      <div>
+        <h4>Seiten</h4>
+        <a href={url('/portfolio/')}>Portfolio</a>
+        <a href={url('/uber-mich/')}>Über mich</a>
+        <a href={url('/leistungen/')}>Leistungen</a>
+        <a href={url('/faq/')}>FAQ</a>
+      </div>
+      <div>
+        <h4>Folge mir</h4>
+        <a href={SITE.instagram} target="_blank" rel="me noopener">Instagram →</a>
+        <a href={SITE.linkedin} target="_blank" rel="me noopener">LinkedIn →</a>
+        <a href={url('/impressum/')}>Impressum</a>
+        <a href={url('/datenschutz/')}>Datenschutz</a>
+      </div>
+    </div>
+    <p class="footer-copy">© {new Date().getFullYear()} Sven Rohr Fotografie – Alle Rechte vorbehalten</p>
+    <p class="footer-giant" aria-hidden="true">Sven Rohr</p>
+  </div>
 </footer>

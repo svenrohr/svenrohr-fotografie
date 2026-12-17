@@ -10,51 +10,40 @@ const contact = {
   mainEntity: { '@type': 'ProfessionalService', name: SITE.name, email: SITE.email },
 };
 ---
-<Layout
-  title="Kontakt – Fotoshooting buchen"
-  description="Fotoshooting im Aargau buchen: Kontaktiere Fotograf Sven Rohr aus Scherz für Portrait, Hochzeit, Event, Sport oder Fahrzeugfotografie."
-  image={kontakt}
-  schema={[contact]}
->
-  <section class="page-hero">
-    <div class="container split" style="align-items:start">
-      <div class="reveal">
-        <span class="eyebrow">Kontakt</span>
-        <h1>Let's <em>shoot</em></h1>
-        <p class="muted">Erzähl mir von deiner Idee, deinem Anlass oder Projekt. Ich melde mich in der Regel innert 48 Stunden.</p>
+<Layout title="Kontakt – Fotoshooting buchen" description="Fotoshooting im Aargau buchen: Kontaktiere Fotograf Sven Rohr aus Scherz für Portrait, Hochzeit, Event, Sport oder Fahrzeugfotografie." image={kontakt} schema={[contact]}>
+  <section class="page-head wrap">
+    <span class="bracket">Kontakt</span>
+    <h1 style="margin-top:18px">Let's shoot</h1>
+    <p>Erzähl mir von deiner Idee, deinem Anlass oder Projekt. Ich melde mich in der Regel innert 48 Stunden.</p>
+  </section>
+  <section class="wrap" style="padding-bottom: clamp(70px, 9vw, 130px)">
+    <div class="two-col">
+      <div>
         <form class="form" data-form>
-          <div class="row">
+          <div class="two">
             <label>Name<input name="name" required autocomplete="name" /></label>
             <label>E-Mail<input name="email" type="email" required autocomplete="email" /></label>
           </div>
-          <div class="row">
+          <div class="two">
             <label>Art des Shootings
-              <select name="art">
-                {SERVICES.map((s) => <option>{s.title}</option>)}
-                <option>Anderes</option>
-              </select>
+              <select name="art">{SERVICES.map((s) => <option>{s.title}</option>)}<option>Anderes</option></select>
             </label>
             <label>Wunschdatum<input name="datum" type="date" /></label>
           </div>
-          <label>Nachricht<textarea name="nachricht" rows="5" required></textarea></label>
-          <div><button class="btn solid" type="submit">Anfrage senden</button></div>
-          <p class="muted" style="font-size:.85rem">Das Formular öffnet dein E-Mail-Programm. Alternativ direkt an <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+          <label>Nachricht<textarea name="nachricht" rows="6" required></textarea></label>
+          <button class="btn" type="submit">Anfrage senden</button>
+          <p style="font-size:14px; color: var(--grey)">Das Formular öffnet dein E-Mail-Programm. Oder schreib direkt an <a href={`mailto:${SITE.email}`} style="text-decoration:underline">{SITE.email}</a>.</p>
         </form>
-        <div class="contact-info">
-          <p><span class="eyebrow">E-Mail</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-          <p><span class="eyebrow">Standort</span>{SITE.zip} {SITE.city}, Kanton {SITE.region}</p>
-          <p><span class="eyebrow">Social</span><a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a> · <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a></p>
+        <div class="rows" style="margin-top: 50px">
+          <div class="row"><span class="bracket">E-Mail</span><a href={`mailto:${SITE.email}`} style="color: var(--ink)">{SITE.email}</a></div>
+          <div class="row"><span class="bracket">Standort</span><span style="color: var(--ink)">{SITE.street}, {SITE.zip} {SITE.city}</span></div>
+          <div class="row"><span class="bracket">Social</span><span style="color: var(--ink)"><a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a> · <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a></span></div>
         </div>
       </div>
-      <Image src={kontakt} alt="Sven Rohr fotografiert Autos an einer Passstrasse" widths={[500, 900]} sizes="(max-width: 860px) 100vw, 50vw" loading="eager" class="reveal" />
+      <div class="rounded" style="aspect-ratio: 3/4"><Image src={kontakt} alt="Sven Rohr fotografiert Autos an einer Passstrasse" widths={[600, 1000]} sizes="(max-width: 800px) 100vw, 50vw" loading="eager" /></div>
     </div>
   </section>
 </Layout>
-<style>
-  .contact-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 2rem; }
-  .contact-info .eyebrow { margin-bottom: .3rem; }
-  .contact-info a { text-decoration: none; color: var(--fg); }
-</style>
 <script define:vars={{ email: SITE.email }}>
   document.querySelector('[data-form]')?.addEventListener('submit', (e) => {
     e.preventDefault();

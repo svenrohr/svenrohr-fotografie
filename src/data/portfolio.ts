@@ -15,7 +15,7 @@ export const CATEGORIES: { id: Category; label: string }[] = [
 // [Kategorie, Alt-Text] – Reihenfolge = Dateinummer 01–78
 const meta: [Category, string][] = [
   ['fahrzeuge', 'Tankstelle bei Nacht mit Auto – Nachtfotografie'],
-  ['landschaft', 'Segelboote im Hafen am Genfersee'],
+  ['landschaft', 'Segelboote im Hafen am See'],
   ['landschaft', 'Seeufer mit Baum und Bergpanorama'],
   ['landschaft', 'Sonnenuntergang mit orangem Abendhimmel'],
   ['architektur', 'Bundeshaus Bern mit Regenbogen'],
@@ -60,7 +60,7 @@ const meta: [Category, string][] = [
   ['landschaft', 'Abendstimmung mit Dunst über den Hügeln'],
   ['landschaft', 'Schweizer Fahne vor blauem Himmel'],
   ['landschaft', 'Sonnenstrahlen über den Hügeln'],
-  ['landschaft', 'Kornfeld im Abendlicht im Aargau'],
+  ['landschaft', 'Kornfeld im Abendlicht'],
   ['portrait', 'Business-Portrait Mann im Anzug'],
   ['portrait', 'Business-Portrait Frau mit Brille'],
   ['portrait', 'Mitarbeiterportrait Mann im Firmenshirt'],
@@ -90,7 +90,7 @@ const meta: [Category, string][] = [
   ['architektur', 'Strasse in der Stadt mit Alpenblick'],
   ['landschaft', 'Laterne vor Alpenpanorama'],
   ['landschaft', 'Alpenpanorama mit Laterne'],
-  ['landschaft', 'Vierwaldstättersee mit Alpen'],
+  ['landschaft', 'See mit Alpenpanorama'],
   ['landschaft', 'Laterne vor blauem Himmel'],
 ];
 

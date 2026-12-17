@@ -1,12 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import { SERVICES, SITE } from '../data/site';
+import { SERVICE_IMAGES } from '../data/serviceImages';
 import { url } from '../data/url';
-import { Image } from 'astro:assets';
-import { PORTFOLIO } from '../data/portfolio';
-import car from '../assets/site/home-1.jpg';
 
-const imgs = [PORTFOLIO[48].src, PORTFOLIO[70].src, PORTFOLIO[21].src, PORTFOLIO[63].src, PORTFOLIO[73].src, car];
 const services = SERVICES.map((s) => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -22,28 +20,24 @@ const services = SERVICES.map((s) => ({
   description="Fotograf im Aargau: Portraitfotografie, Business-Headshots, Hochzeitsfotografie, Event- und Firmenfotografie, Sport-, Konzert- und Fahrzeugfotografie in Brugg, Lenzburg, Baden und Aarau."
   schema={services}
 >
-  <section class="page-hero">
-    <div class="container narrow">
-      <span class="eyebrow">Leistungen</span>
-      <h1>Fotografie für <em>jeden Moment</em></h1>
-      <p class="muted">Als Fotograf aus {SITE.city} im Kanton Aargau begleite ich Privatpersonen, Paare, Vereine und Unternehmen – in der Region Brugg, Lenzburg, Baden, Aarau und in der ganzen Schweiz.</p>
+  <section class="page-head wrap">
+    <span class="bracket">Leistungen</span>
+    <h1 style="margin-top:18px">Was ich fotografiere</h1>
+    <p>Als Fotograf aus {SITE.city} im Kanton Aargau begleite ich Privatpersonen, Paare, Vereine und Unternehmen – in Brugg, Lenzburg, Baden, Aarau und in der ganzen Schweiz.</p>
+  </section>
+  <section class="wrap" style="padding-bottom: clamp(70px, 9vw, 130px)">
+    <div class="rows">
+      {SERVICES.map((s, i) => (
+        <article class="row reveal" id={s.slug}>
+          <div>
+            <span class="bracket">0{i + 1}</span>
+            <h2 class="h-md" style="margin: 14px 0 20px">{s.title}</h2>
+            <p>{s.text}</p>
+            <a class="btn" href={url('/kontakt/')} style="margin-top: 10px">Anfrage senden</a>
+          </div>
+          <div class="rounded" style="aspect-ratio: 3/2"><Image src={SERVICE_IMAGES[s.slug].src} alt={SERVICE_IMAGES[s.slug].alt} widths={[600, 1000]} sizes="(max-width: 760px) 100vw, 50vw" /></div>
+        </article>
+      ))}
     </div>
   </section>
-  {SERVICES.map((s, i) => (
-    <section id={s.slug} class={i % 2 === 0 ? 'section-alt' : ''} style="padding: clamp(3rem,7vw,6rem) 0">
-      <div class="container split">
-        <Image src={imgs[i]} alt={`${s.title} – Beispielbild von Sven Rohr`} widths={[500, 900]} sizes="(max-width: 860px) 100vw, 50vw" class="service-img reveal" style={i % 2 ? 'order:2' : ''} />
-        <div class="reveal">
-          <span class="eyebrow">0{i + 1}</span>
-          <h2>{s.title}</h2>
-          <p>{s.text}</p>
-          <a class="btn" href={url('/kontakt/')}>Anfrage {s.title}</a>
-        </div>
-      </div>
-    </section>
-  ))}
 </Layout>
-<style>
-  .service-img { aspect-ratio: 4/5; object-fit: cover; width: 100%; max-height: 640px; }
-  @media (max-width: 860px) { .service-img { order: 0 !important; } }
-</style>

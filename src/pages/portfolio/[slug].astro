@@ -1,0 +1,79 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Marquee from '../../components/Marquee.astro';
+import { PROJECTS } from '../../data/projects';
+import { url } from '../../data/url';
+
+export function getStaticPaths() {
+  return PROJECTS.map((p, i) => ({ params: { slug: p.slug }, props: { project: p, next: PROJECTS[(i + 1) % PROJECTS.length] } }));
+}
+const { project: p, next } = Astro.props;
+const imgs = await Promise.all(p.images.map(async (im) => ({ ...im, full: (await getImage({ src: im.src, width: 2000, format: 'webp' })).src })));
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ImageGallery',
+  name: `${p.title} – Sven Rohr Fotografie`,
+  description: p.description,
+  genre: p.category,
+  author: { '@type': 'Person', name: 'Sven Rohr' },
+  keywords: p.tags.join(', '),
+};
+---
+<Layout title={`${p.title} – ${p.category}`} description={`${p.description} Fotografiert von Sven Rohr, Fotograf aus dem Aargau.`} image={p.cover.src} schema={[schema]}>
+  <section class="page-head wrap">
+    <a class="bracket" href={url('/portfolio/')}>← Alle Projekte</a>
+    <h1 style="margin-top:18px">{p.title}</h1>
+  </section>
+  <section class="wrap">
+    <div class="rounded" style="aspect-ratio: 16/8">
+      <Image src={p.cover.src} alt={p.cover.alt} widths={[800, 1400, 2200]} sizes="100vw" loading="eager" />
+    </div>
+  </section>
+  <section class="section wrap">
+    <div class="intro">
+      <div>
+        <span class="bracket">Projekt</span>
+        <div class="pills" style="margin-top: 26px">{p.tags.map((t) => <span class="pill">{t}</span>)}</div>
+      </div>
+      <p class="intro-text" data-words>{p.description}</p>
+    </div>
+  </section>
+  <section class="wrap" style="padding-bottom: clamp(50px, 6vw, 90px)">
+    <div class="gallery" data-gallery>
+      {imgs.map((im) => (
+        <a href={im.full}><Image src={im.src} alt={im.alt} widths={[500, 900]} sizes="(max-width: 800px) 100vw, 50vw" /></a>
+      ))}
+    </div>
+  </section>
+  <Marquee variant="big" items={[`Nächstes Projekt: ${next.title}`]} speed="25s" href={url(`/portfolio/${next.slug}/`)} />
+  <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Bildansicht">
+    <button class="lb-close" aria-label="Schliessen">×</button>
+    <button class="lb-prev" aria-label="Vorheriges Bild">‹</button>
+    <img alt="" />
+    <button class="lb-next" aria-label="Nächstes Bild">›</button>
+  </div>
+</Layout>
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-gallery] a')];
+  const lb = document.querySelector<HTMLElement>('[data-lightbox]')!;
+  const img = lb.querySelector('img')!;
+  let cur = 0;
+  const show = (i: number) => {
+    cur = (i + links.length) % links.length;
+    img.src = links[cur].href;
+    img.alt = links[cur].querySelector('img')?.alt ?? '';
+  };
+  const close = () => { lb.classList.remove('open'); document.documentElement.style.overflow = ''; };
+  links.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); show(i); lb.classList.add('open'); document.documentElement.style.overflow = 'hidden'; }));
+  lb.querySelector('.lb-close')!.addEventListener('click', close);
+  lb.querySelector('.lb-prev')!.addEventListener('click', () => show(cur - 1));
+  lb.querySelector('.lb-next')!.addEventListener('click', () => show(cur + 1));
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+</script>

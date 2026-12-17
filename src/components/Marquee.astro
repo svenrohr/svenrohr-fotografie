@@ -1,0 +1,16 @@
+---
+interface Props { items: string[]; variant: 'small' | 'big' | 'yellow'; speed?: string; href?: string }
+const { items, variant, speed = '40s', href } = Astro.props;
+const list = [...items, ...items, ...items, ...items];
+const Tag = href ? 'a' : 'div';
+---
+<Tag class={`marquee marquee-${variant}`} href={href} style={`--speed:${speed}`} aria-label={href ? items[0] : undefined}>
+  <div class="marquee-track" aria-hidden={href ? 'true' : undefined}>
+    {list.map((t) => (
+      <span>
+        {t}
+        {variant === 'big' && <svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 11 11 2M4 2h7v7" /></svg>}
+      </span>
+    ))}
+  </div>
+</Tag>

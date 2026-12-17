@@ -1,95 +1,81 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import Marquee from '../components/Marquee.astro';
 import { SITE, SERVICES } from '../data/site';
+import { PROJECTS } from '../data/projects';
 import { PORTFOLIO } from '../data/portfolio';
 import { url } from '../data/url';
-import hero from '../assets/site/hero.webp';
 import about from '../assets/site/about.webp';
-import car from '../assets/site/home-3.jpg';
+import { SERVICE_IMAGES } from '../data/serviceImages';
 
-const swim = PORTFOLIO[67].src;
-const preview = [PORTFOLIO[63], PORTFOLIO[47], PORTFOLIO[20], PORTFOLIO[70], PORTFOLIO[7], PORTFOLIO[53]];
+const heroImg = PORTFOLIO[67].src;
+const featured = ['rettungsschwimmen', 'business-portraits', 'nachts-an-der-tankstelle', 'portrait-mit-pferd'].map((s) => PROJECTS.find((p) => p.slug === s)!);
+const intro = `Ich bin Sven Rohr, Fotograf aus ${SITE.city} im Kanton Aargau. Seit ${SITE.since} halte ich echte Momente fest – Menschen, Events, Sport und Fahrzeuge. Ob Business-Portrait, Hochzeit, Rettungsschwimmer-Wettkampf oder Car Meet am Pass: Ich arbeite mit Gespür für Licht, Emotion und Details und schaffe Bilder, die auch nach Jahren noch berühren.`;
 ---
 <Layout>
-  <section class="hero hero-split">
-    <div class="container hero-grid">
-      <div class="hero-content reveal">
-        <span class="eyebrow">Fotograf · {SITE.city}, Aargau</span>
-        <h1>Sven Rohr<br /><em>Fotografie</em></h1>
-        <p class="lead">{SITE.tagline} – Portraits, Hochzeiten, Events, Sport und Fahrzeuge im Aargau und in der ganzen Schweiz.</p>
-        <div class="actions">
-          <a class="btn solid" href={url('/kontakt/')}>Shooting buchen</a>
-          <a class="btn" href={url('/portfolio/')}>Portfolio ansehen</a>
-        </div>
-      </div>
-      <div class="hero-collage" aria-hidden="false">
-        <Image src={hero} alt="Fotograf Sven Rohr mit Kamera bei einem Outdoor-Shooting" widths={[500, 900]} sizes="(max-width: 860px) 60vw, 30vw" loading="eager" fetchpriority="high" class="c1" />
-        <Image src={swim} alt="Sportfotografie: Kraulschwimmer im Wettkampf" widths={[400, 700]} sizes="(max-width: 860px) 40vw, 20vw" loading="eager" class="c2" />
-        <Image src={car} alt="Fahrzeugfotografie: Auto im Grünen" widths={[400, 700]} sizes="(max-width: 860px) 40vw, 20vw" loading="eager" class="c3" />
-      </div>
+  <section class="hero wrap">
+    <h1 class="fit">Sven Rohr Fotografie</h1>
+    <div class="hero-media" data-parallax>
+      <Image src={heroImg} alt="Sportfotografie von Sven Rohr: Kraulschwimmer mit Spritzwasser im Wettkampf" widths={[800, 1400, 2200]} sizes="100vw" loading="eager" fetchpriority="high" />
     </div>
   </section>
 
-  <section class="section-alt">
-    <div class="container">
-      <div class="reveal">
-        <span class="eyebrow">Ausgewählte Arbeiten</span>
-        <h2>Echte Momente, <em>festgehalten</em></h2>
-      </div>
-      <div class="preview-grid six">
-        {preview.map((p) => (
-          <a href={url('/portfolio/')} class="reveal"><Image src={p.src} alt={p.alt} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 33vw" /></a>
-        ))}
-      </div>
-      <a class="btn" href={url('/portfolio/')}>Mehr erfahren</a>
+  <section class="section wrap">
+    <div class="intro">
+      <div><span class="bracket">Über mich</span></div>
+      <p class="intro-text" data-words>{intro}</p>
     </div>
   </section>
 
-  <section>
-    <div class="container">
-      <div class="reveal narrow">
-        <span class="eyebrow">Leistungen</span>
-        <h2>Was ich <em>fotografiere</em></h2>
-        <p class="muted">Von Business-Portraits über Hochzeiten bis zu Rettungsschwimmer-Wettkämpfen: Ich bin als Fotograf in Scherz, Brugg, Lenzburg, Baden, Aarau und der ganzen Schweiz für dich unterwegs.</p>
+  <Marquee variant="small" items={['Portraitfotografie', 'Hochzeitsfotografie', 'Eventfotografie', 'Sportfotografie', 'Konzertfotografie', 'Fahrzeugfotografie', 'Business-Headshots']} />
+
+  <section class="section wrap">
+    <hr class="half-line" />
+    <h2 class="h-lg" style="margin-bottom: clamp(40px, 6vw, 90px)">Ausgewählte Projekte</h2>
+    <div class="projects">
+      {featured.map((p) => (
+        <a class="card reveal" href={url(`/portfolio/${p.slug}/`)}>
+          <div class="card-img"><Image src={p.cover.src} alt={p.cover.alt} widths={[600, 1000, 1400]} sizes="(max-width: 760px) 100vw, 50vw" /></div>
+          <h3>{p.title}</h3>
+          <p>{p.description.split('.')[0]}.</p>
+          <div class="pills">{p.tags.map((t) => <span class="pill">{t}</span>)}</div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <Marquee variant="big" items={['Alle Projekte ansehen']} speed="25s" href={url('/portfolio/')} />
+
+  <section class="section wrap">
+    <div class="blue-block">
+      <div>
+        <h2 class="h-lg">Was ich mitbringe</h2>
+        <p>Gute Bilder entstehen, wenn man sich wohlfühlt. Darum nehme ich mir vor jedem Shooting Zeit, deine Wünsche, den Anlass und die Location zu verstehen – egal ob Firmenanlass, Hochzeit oder Outdoor-Portrait in den Bergen.</p>
+        <p>Am Shooting arbeite ich ruhig und unaufdringlich, damit echte Momente entstehen. Danach bearbeite ich jedes Bild sorgfältig und liefere dir eine Auswahl in hoher Auflösung. Qualität, Kreativität und eine angenehme Zusammenarbeit stehen für mich an erster Stelle.</p>
+        <a class="btn light" href={url('/uber-mich/')} style="margin-top: 22px">Mehr über mich</a>
       </div>
-      <div class="services">
-        {SERVICES.map((s, i) => (
-          <article class="service reveal">
-            <span class="num">0{i + 1}</span>
+      <div class="img"><Image src={about} alt="Fotograf Sven Rohr mit Kamera in den Bergen" widths={[500, 900]} sizes="(max-width: 860px) 100vw, 45vw" /></div>
+    </div>
+  </section>
+
+  <section class="dark section">
+    <div class="wrap">
+      <hr class="half-line" />
+      <h2 class="h-lg" style="margin-bottom: clamp(40px, 5vw, 80px)">Leistungen</h2>
+      <div class="svc-grid">
+        {SERVICES.map((s) => (
+          <a class="svc reveal" href={url(`/leistungen/#${s.slug}`)}>
+            <div class="card-img">
+              <Image src={SERVICE_IMAGES[s.slug].src} alt={SERVICE_IMAGES[s.slug].alt} widths={[500, 900]} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" />
+              <span class="tag-dark">Fotografie</span>
+            </div>
+            <p class="by">Region Aargau & Schweiz</p>
             <h3>{s.title}</h3>
             <p>{s.short}</p>
-          </article>
+          </a>
         ))}
       </div>
-      <p style="margin-top:2rem"><a class="btn" href={url('/leistungen/')}>Alle Leistungen</a></p>
-    </div>
-  </section>
-
-  <section class="section-alt">
-    <div class="container split">
-      <Image src={about} alt="Sven Rohr, Fotograf aus Scherz im Aargau, in den Bergen" widths={[500, 900]} sizes="(max-width: 860px) 100vw, 50vw" class="reveal" />
-      <div class="reveal">
-        <span class="eyebrow">Über mich</span>
-        <h2>Hallo, ich bin <em>Sven</em></h2>
-        <p>Seit {SITE.since} fotografiere ich mit grosser Leidenschaft. Was als Hobby begann, ist heute meine grosse Begeisterung: Menschen, Events, Fahrzeuge und Sport so festzuhalten, dass die Bilder auch Jahre später noch Emotionen wecken.</p>
-        <p class="muted">Hochzeiten, Rettungsschwimmer-Wettkämpfe, Berufsmessen, Portrait- und Eventshootings – und regelmässig begleite ich eine Band bei ihren Auftritten.</p>
-        <div class="stats">
-          <div><strong>{new Date().getFullYear() - SITE.since}+</strong><span>Jahre Erfahrung</span></div>
-          <div><strong>6</strong><span>Fotografie-Bereiche</span></div>
-          <div><strong>AG</strong><span>& ganze Schweiz</span></div>
-        </div>
-        <p style="margin-top:2rem"><a class="btn" href={url('/uber-mich/')}>Mehr über mich</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta">
-    <div class="container narrow reveal">
-      <span class="eyebrow">Let's shoot</span>
-      <h2>Bereit für dein <em>Shooting?</em></h2>
-      <p class="muted">Erzähl mir von deiner Idee – ich melde mich mit einem unverbindlichen Angebot.</p>
-      <a class="btn solid" href={url('/kontakt/')}>Jetzt anfragen</a>
     </div>
   </section>
 </Layout>

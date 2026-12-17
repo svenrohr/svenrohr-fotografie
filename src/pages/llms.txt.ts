@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { SITE, SERVICES, FAQ } from '../data/site';
+import { PROJECTS } from '../data/projects';
 
 export const GET: APIRoute = ({ site }) => {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -22,11 +23,14 @@ ${SERVICES.map((s) => `- [${s.title}](${u('/leistungen/#' + s.slug)}): ${s.text}
 
 ## Seiten
 - [Startseite](${u('/')})
-- [Portfolio](${u('/portfolio/')}): Sport, Portrait & Business, Fahrzeuge, Landschaft, Architektur
+- [Portfolio](${u('/portfolio/')}): Sport, Business-Portraits, Fahrzeuge, Landschaft, Städte
 - [Leistungen](${u('/leistungen/')})
 - [Über mich](${u('/uber-mich/')})
 - [FAQ](${u('/faq/')})
 - [Kontakt](${u('/kontakt/')})
+
+## Projekte (Portfolio)
+${PROJECTS.map((p) => `- [${p.title}](${u('/portfolio/' + p.slug + '/')}) – ${p.category}: ${p.description}`).join('\n')}
 
 ## Häufige Fragen
 ${FAQ.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}

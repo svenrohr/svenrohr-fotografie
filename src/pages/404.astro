@@ -3,9 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import { url } from '../data/url';
 ---
 <Layout title="Seite nicht gefunden" noindex>
-  <section class="page-hero"><div class="container narrow">
-    <h1>Seite nicht <em>gefunden</em></h1>
-    <p class="muted">Diese Seite existiert nicht (mehr).</p>
+  <section class="page-head wrap" style="padding-bottom: clamp(70px, 9vw, 130px)"><div>
+    <h1 style="margin-bottom:30px">Seite nicht gefunden</h1>
+    <p>Diese Seite existiert nicht (mehr).</p>
     <a class="btn" href={url('/')}>Zur Startseite</a>
   </div></section>
 </Layout>
