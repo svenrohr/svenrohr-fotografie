@@ -32,12 +32,12 @@ const contact = {
           </div>
           <label>Nachricht<textarea name="nachricht" rows="6" required></textarea></label>
           <button class="btn" type="submit">Anfrage senden</button>
-          <p style="font-size:14px; color: var(--grey)">Das Formular öffnet dein E-Mail-Programm. Oder schreib direkt an <a href={`mailto:${SITE.email}`} style="text-decoration:underline">{SITE.email}</a>.</p>
+          <p style="font-size:14px; color: var(--muted)">Das Formular öffnet dein E-Mail-Programm. Oder schreib direkt an <a href={`mailto:${SITE.email}`} style="text-decoration:underline">{SITE.email}</a>.</p>
         </form>
         <div class="rows" style="margin-top: 50px">
-          <div class="row"><span class="bracket">E-Mail</span><a href={`mailto:${SITE.email}`} style="color: var(--ink)">{SITE.email}</a></div>
-          <div class="row"><span class="bracket">Standort</span><span style="color: var(--ink)">{SITE.street}, {SITE.zip} {SITE.city}</span></div>
-          <div class="row"><span class="bracket">Social</span><span style="color: var(--ink)"><a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a> · <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a></span></div>
+          <div class="row"><span class="bracket">E-Mail</span><a href={`mailto:${SITE.email}`} style="color: var(--fg)">{SITE.email}</a></div>
+          <div class="row"><span class="bracket">Standort</span><span style="color: var(--fg)">{SITE.street}, {SITE.zip} {SITE.city}</span></div>
+          <div class="row"><span class="bracket">Social</span><span style="color: var(--fg)"><a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a> · <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a></span></div>
         </div>
       </div>
       <div class="rounded" style="aspect-ratio: 3/4"><Img src={kontakt} alt="Sven Rohr fotografiert Autos an einer Passstrasse" sizes="(max-width: 800px) 100vw, 50vw" loading="eager" /></div>

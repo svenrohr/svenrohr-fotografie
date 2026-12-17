@@ -1,81 +1,151 @@
 ---
 import Img from '../components/Img.astro';
 import Layout from '../layouts/Layout.astro';
-import Marquee from '../components/Marquee.astro';
 import { SITE, SERVICES } from '../data/site';
 import { PROJECTS } from '../data/projects';
 import { PORTFOLIO } from '../data/portfolio';
 import { url } from '../data/url';
 import about from '../assets/site/about.webp';
-import { SERVICE_IMAGES } from '../data/serviceImages';
 
-const heroImg = PORTFOLIO[67].src;
-const featured = ['rettungsschwimmen', 'business-portraits', 'nachts-an-der-tankstelle', 'portrait-mit-pferd'].map((s) => PROJECTS.find((p) => p.slug === s)!);
-const intro = `Ich bin Sven Rohr, Fotograf aus ${SITE.city} im Kanton Aargau. Seit ${SITE.since} halte ich echte Momente fest – Menschen, Events, Sport und Fahrzeuge. Ob Business-Portrait, Hochzeit, Rettungsschwimmer-Wettkampf oder Car Meet am Pass: Ich arbeite mit Gespür für Licht, Emotion und Details und schaffe Bilder, die auch nach Jahren noch berühren.`;
+const P = (n: number) => PORTFOLIO[n - 1];
+const letterImgs = [P(68), P(54), P(10), P(71), P(8), P(24)];
+const showcase = ['rettungsschwimmen', 'business-portraits', 'nachts-an-der-tankstelle', 'portrait-mit-pferd', 'bergseen'].map((s) => PROJECTS.find((p) => p.slug === s)!);
+const years = new Date().getFullYear() - SITE.since;
+const photoCount = PORTFOLIO.length;
+const steps = [
+  { t: 'Anfrage & Kennenlernen', s: 'Du erzählst mir von deiner Idee', img: P(47) },
+  { t: 'Planung & Location', s: 'Datum, Ort, Licht und Stil', img: P(8) },
+  { t: 'Das Shooting', s: 'Entspannt, echt und unaufdringlich', img: P(68) },
+  { t: 'Bearbeitung & Lieferung', s: 'Sorgfältig bearbeitet, hochauflösend', img: P(71) },
+];
+const picks = [
+  { p: PROJECTS.find((x) => x.slug === 'schwimmsport')!, by: 'Sport' },
+  { p: PROJECTS.find((x) => x.slug === 'business-portraits')!, by: 'Portrait' },
+  { p: PROJECTS.find((x) => x.slug === 'car-meet-am-pass')!, by: 'Fahrzeuge' },
+  { p: PROJECTS.find((x) => x.slug === 'herbst-in-den-bergen')!, by: 'Landschaft' },
+];
 ---
 <Layout>
   <section class="hero wrap">
-    <h1 class="fit">Sven Rohr Fotografie</h1>
-    <div class="hero-media">
-      <Img src={heroImg} alt="Sportfotografie von Sven Rohr: Kraulschwimmer mit Spritzwasser im Wettkampf" sizes="100vw" loading="eager" fetchpriority="high" />
+    <h1>Sven Rohr Fotografie</h1>
+    <div style="position:relative; display:inline-block">
+      <span class="floater f1 tl">Portrait</span>
+      <span class="floater f2 tr">Sportfotografie</span>
+      <span class="floater f3 bl">Events & Hochzeiten</span>
+      <span class="floater f4 br">Fahrzeuge</span>
+      <p class="big-word" aria-label="Fotograf">F<span class="photo-letter" data-cycle>{letterImgs.map((im, i) => <Img src={im.src} alt="" widths={[600, 900]} sizes="30vw" loading="eager" class={i === 0 ? 'on' : ''} />)}</span>tograf</p>
+    </div>
+    <div class="hero-meta">
+      <div class="stats">
+        <div><b>{PROJECTS.length}</b> Projekte</div>
+        <div><b>{years}+</b> Jahre Erfahrung</div>
+      </div>
+      <p>Fotograf aus {SITE.city} im Kanton Aargau – für Portraits, Events, Sport und Fahrzeuge in der ganzen Schweiz.</p>
     </div>
   </section>
 
-  <section class="section wrap">
-    <div class="intro">
-      <div><span class="bracket">Über mich</span></div>
-      <p class="intro-text" data-words>{intro}</p>
+  <section class="wrap" style="padding-top: clamp(70px, 9vw, 120px)">
+    <p class="strip-head">Fotografie für <b>Menschen, Vereine</b> und Unternehmen</p>
+    <div class="strip">
+      {['Portrait', 'Hochzeit', 'Event', 'Sport', 'Konzert', 'Fahrzeuge'].map((c) => <span>{c}</span>)}
     </div>
   </section>
 
-  <Marquee variant="small" items={['Portraitfotografie', 'Hochzeitsfotografie', 'Eventfotografie', 'Sportfotografie', 'Konzertfotografie', 'Fahrzeugfotografie', 'Business-Headshots']} />
+  <section class="section wrap quote">
+    <div style="position:relative; display:inline-block">
+      <span class="note" aria-hidden="true"><svg viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 2C8 4 3 14 6 27M6 27l-3-5M6 27l4-4" /></svg>Was mich<br />antreibt</span>
+      <p class="q">«Ich halte echte <span class="hl">Momente</span> fest, die noch Jahre später berühren.»</p>
+    </div>
+    <div class="avatars">{[P(54), P(71), P(68), P(10)].map((a) => <span><Img src={a.src} alt="" widths={[120]} sizes="40px" /></span>)}</div>
+    <p class="sign"><b>Sven Rohr</b> Fotograf</p>
+  </section>
+
+  <section class="wrap" style="padding-bottom: clamp(80px, 10vw, 150px)">
+    <h2 class="h-sm" style="font-weight:500">Zahlen, die für sich sprechen</h2>
+    <div class="numbers">
+      <div class="reveal"><b>{SITE.since}</b><p>Seit diesem Jahr fotografiere ich mit Leidenschaft – vom Hobby zur Berufung.</p></div>
+      <div class="reveal"><b>{photoCount}+</b><p>Ausgewählte Bilder im Portfolio: Sport, Portraits, Fahrzeuge und Landschaften.</p></div>
+      <div class="reveal"><b>6</b><p>Fotografie-Bereiche, von Business-Headshots bis Rettungsschwimmer-Wettkampf.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom: clamp(60px, 8vw, 120px)">
+    <div class="showcase">
+      {showcase.map((p) => (
+        <a class="show-card reveal" href={url(`/portfolio/${p.slug}/`)}>
+          <div class="show-media">
+            <div class="bg"><Img src={p.cover.src} alt="" widths={[400]} sizes="400px" /></div>
+            <div class="fg"><Img src={p.cover.src} alt={p.cover.alt} sizes="(max-width: 760px) 80vw, 560px" /></div>
+          </div>
+          <div class="show-meta"><h3>{p.title}</h3><div class="pills">{p.tags.slice(0, 2).map((t) => <span class="pill">{t}</span>)}</div></div>
+        </a>
+      ))}
+    </div>
+    <p style="text-align:center; margin-top: 60px"><a class="btn" href={url('/portfolio/')}>Alle Projekte ansehen</a></p>
+  </section>
 
   <section class="section wrap">
-    <hr class="half-line" />
-    <h2 class="h-lg" style="margin-bottom: clamp(40px, 6vw, 90px)">Ausgewählte Projekte</h2>
-    <div class="projects">
-      {featured.map((p) => (
-        <a class="card reveal" href={url(`/portfolio/${p.slug}/`)}>
-          <div class="card-img"><Img src={p.cover.src} alt={p.cover.alt} sizes="(max-width: 760px) 100vw, 50vw" /></div>
-          <h3>{p.title}</h3>
-          <p>{p.description.split('.')[0]}.</p>
-          <div class="pills">{p.tags.map((t) => <span class="pill">{t}</span>)}</div>
+    <div class="svc-head">
+      <span class="label">Leistungen</span>
+      <p class="lead" style="margin:0">Hochwertige Fotografie, abgestimmt auf dich, deinen Anlass oder dein Unternehmen.</p>
+    </div>
+    <div class="svc-list">
+      {SERVICES.map((s) => (
+        <a class="svc-row" href={url(`/leistungen/#${s.slug}`)}>
+          <span class="t">{s.title}</span>
+          <span class="m" aria-hidden="true"><span class="track">{Array.from({ length: 8 }).map(() => <span>{s.title}</span>)}</span></span>
         </a>
       ))}
     </div>
   </section>
 
-  <Marquee variant="big" items={['Alle Projekte ansehen']} speed="25s" href={url('/portfolio/')} />
-
-  <section class="section wrap">
-    <div class="blue-block">
-      <div>
-        <h2 class="h-lg">Was ich mitbringe</h2>
-        <p>Gute Bilder entstehen, wenn man sich wohlfühlt. Darum nehme ich mir vor jedem Shooting Zeit, deine Wünsche, den Anlass und die Location zu verstehen – egal ob Firmenanlass, Hochzeit oder Outdoor-Portrait in den Bergen.</p>
-        <p>Am Shooting arbeite ich ruhig und unaufdringlich, damit echte Momente entstehen. Danach bearbeite ich jedes Bild sorgfältig und liefere dir eine Auswahl in hoher Auflösung. Qualität, Kreativität und eine angenehme Zusammenarbeit stehen für mich an erster Stelle.</p>
-        <a class="btn light" href={url('/uber-mich/')} style="margin-top: 22px">Mehr über mich</a>
-      </div>
-      <div class="img"><Img src={about} alt="Fotograf Sven Rohr mit Kamera in den Bergen" sizes="(max-width: 860px) 100vw, 45vw" /></div>
+  <section class="section wrap process">
+    <span class="label">Der Ablauf</span>
+    <h2>Vom ersten Gespräch bis zu den fertigen Bildern</h2>
+    <div class="stack" data-stack>
+      {steps.map((st) => (
+        <div class="layer">
+          <div class="disc"><Img src={st.img.src} alt="" widths={[600]} sizes="560px" /></div>
+          <div class="lbl">{st.t}<small>{st.s}</small></div>
+        </div>
+      ))}
     </div>
   </section>
 
-  <section class="dark section">
-    <div class="wrap">
-      <hr class="half-line" />
-      <h2 class="h-lg" style="margin-bottom: clamp(40px, 5vw, 80px)">Leistungen</h2>
-      <div class="svc-grid">
-        {SERVICES.map((s) => (
-          <a class="svc reveal" href={url(`/leistungen/#${s.slug}`)}>
-            <div class="card-img">
-              <Img src={SERVICE_IMAGES[s.slug].src} alt={SERVICE_IMAGES[s.slug].alt} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" />
-              <span class="tag-dark">Fotografie</span>
-            </div>
-            <p class="by">Region Aargau & Schweiz</p>
-            <h3>{s.title}</h3>
-            <p>{s.short}</p>
-          </a>
-        ))}
-      </div>
+  <section class="section wrap">
+    <div style="display:flex; justify-content:space-between; gap:20px; padding-top:24px; border-top:1px solid var(--line); margin-bottom:40px">
+      <span class="label">Aus dem Portfolio</span>
+      <span class="label muted">Sport / Portrait / Fahrzeuge / Landschaft</span>
+    </div>
+    <div class="svc-grid">
+      {picks.map(({ p, by }) => (
+        <a class="svc reveal" href={url(`/portfolio/${p.slug}/`)}>
+          <div class="card-img"><Img src={p.cover.src} alt={p.cover.alt} sizes="(max-width: 900px) 50vw, 25vw" /></div>
+          <p class="by">{by}</p>
+          <h3>{p.title}</h3>
+          <p>{p.description.split('.')[0]}.</p>
+        </a>
+      ))}
     </div>
   </section>
 </Layout>
+<script>
+  // Foto-Buchstabe wechselt
+  document.querySelectorAll<HTMLElement>('[data-cycle]').forEach((box) => {
+    const imgs = [...box.querySelectorAll('img')];
+    let i = 0;
+    setInterval(() => { imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on'); }, 1600);
+  });
+  // Ablauf-Stapel baut sich beim Scrollen auf
+  const stack = document.querySelector('[data-stack]');
+  if (stack) {
+    const layers = [...stack.querySelectorAll('.layer')];
+    const onScroll = () => {
+      const r = stack.getBoundingClientRect();
+      const prog = (innerHeight * 0.9 - r.top) / (r.height + innerHeight * 0.3);
+      layers.forEach((l, i) => l.classList.toggle('in', prog > i / layers.length));
+    };
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>

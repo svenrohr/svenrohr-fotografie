@@ -13,8 +13,9 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource-variable/dm-sans": "^5.3.1",
-    "@fontsource/anton": "^5.3.1",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource/fredoka": "^5.3.1",
     "astro": "^7.5.2"
   }
 }

@@ -1,34 +1,37 @@
 ---
 import { url } from '../data/url';
+import { SITE } from '../data/site';
 const nav = [
+  { href: '/', label: 'Home' },
   { href: '/portfolio/', label: 'Portfolio' },
   { href: '/uber-mich/', label: 'Über mich' },
   { href: '/leistungen/', label: 'Leistungen' },
   { href: '/faq/', label: 'FAQ' },
+  { href: '/kontakt/', label: 'Kontakt' },
 ];
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
-const active = (h: string) => (path.startsWith(h) ? 'page' : undefined);
+const active = (h: string) => (h === '/' ? path === '/' : path.startsWith(h)) ? 'page' : undefined;
 ---
 <header class="header" data-header>
   <div class="header-inner wrap">
-    <a href={url('/')} class="logo" aria-label="Sven Rohr Fotografie – Startseite">
-      <span class="logo-mark" aria-hidden="true"><i></i><i></i></span>Sven Rohr
-    </a>
-    <nav class="nav-center" aria-label="Hauptnavigation">
-      {nav.map((n) => <a href={url(n.href)} aria-current={active(n.href)}>{n.label}</a>)}
-    </nav>
+    <a href={url('/')} class="logo" aria-label="Sven Rohr Fotografie – Startseite"><span class="logo-mark" aria-hidden="true">S</span>Sven Rohr</a>
     <div class="nav-right">
-      <a class="desktop btn" href={url('/kontakt/')}>Shooting buchen</a>
-      <button class="burger" data-burger aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span><span></span></button>
+      <button class="nav-cell" data-menu aria-expanded="false" aria-controls="menu-drop">Menü <span class="lines" aria-hidden="true"><i></i><i></i></span></button>
+      <a class="nav-cell contact" href={url('/kontakt/')}>Kontakt</a>
     </div>
   </div>
-  <nav class="mobile-nav" aria-label="Mobile Navigation">
-    {nav.map((n) => <a href={url(n.href)}>{n.label}</a>)}
-    <a href={url('/kontakt/')}>Kontakt</a>
+  <nav class="menu-drop" id="menu-drop" aria-label="Hauptnavigation">
+    {nav.map((n, i) => <a href={url(n.href)} aria-current={active(n.href)}>{n.label}<span>0{i + 1}</span></a>)}
+    <div class="social">
+      <a href={SITE.instagram} target="_blank" rel="me noopener">Instagram</a>
+      <a href={SITE.linkedin} target="_blank" rel="me noopener">LinkedIn</a>
+    </div>
   </nav>
 </header>
 <script>
   const h = document.querySelector('[data-header]')!;
-  const b = document.querySelector('[data-burger]')!;
+  const b = document.querySelector('[data-menu]')!;
   b.addEventListener('click', () => b.setAttribute('aria-expanded', String(h.classList.toggle('open'))));
+  document.addEventListener('click', (e) => { if (!h.contains(e.target as Node)) { h.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') h.classList.remove('open'); });
 </script>
