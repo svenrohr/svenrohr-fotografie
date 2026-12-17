@@ -1,0 +1,95 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { SITE, SERVICES } from '../data/site';
+import { PORTFOLIO } from '../data/portfolio';
+import { url } from '../data/url';
+import hero from '../assets/site/hero.webp';
+import about from '../assets/site/about.webp';
+import car from '../assets/site/home-3.jpg';
+
+const swim = PORTFOLIO[67].src;
+const preview = [PORTFOLIO[63], PORTFOLIO[47], PORTFOLIO[20], PORTFOLIO[70], PORTFOLIO[7], PORTFOLIO[53]];
+---
+<Layout>
+  <section class="hero hero-split">
+    <div class="container hero-grid">
+      <div class="hero-content reveal">
+        <span class="eyebrow">Fotograf · {SITE.city}, Aargau</span>
+        <h1>Sven Rohr<br /><em>Fotografie</em></h1>
+        <p class="lead">{SITE.tagline} – Portraits, Hochzeiten, Events, Sport und Fahrzeuge im Aargau und in der ganzen Schweiz.</p>
+        <div class="actions">
+          <a class="btn solid" href={url('/kontakt/')}>Shooting buchen</a>
+          <a class="btn" href={url('/portfolio/')}>Portfolio ansehen</a>
+        </div>
+      </div>
+      <div class="hero-collage" aria-hidden="false">
+        <Image src={hero} alt="Fotograf Sven Rohr mit Kamera bei einem Outdoor-Shooting" widths={[500, 900]} sizes="(max-width: 860px) 60vw, 30vw" loading="eager" fetchpriority="high" class="c1" />
+        <Image src={swim} alt="Sportfotografie: Kraulschwimmer im Wettkampf" widths={[400, 700]} sizes="(max-width: 860px) 40vw, 20vw" loading="eager" class="c2" />
+        <Image src={car} alt="Fahrzeugfotografie: Auto im Grünen" widths={[400, 700]} sizes="(max-width: 860px) 40vw, 20vw" loading="eager" class="c3" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Ausgewählte Arbeiten</span>
+        <h2>Echte Momente, <em>festgehalten</em></h2>
+      </div>
+      <div class="preview-grid six">
+        {preview.map((p) => (
+          <a href={url('/portfolio/')} class="reveal"><Image src={p.src} alt={p.alt} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 33vw" /></a>
+        ))}
+      </div>
+      <a class="btn" href={url('/portfolio/')}>Mehr erfahren</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="reveal narrow">
+        <span class="eyebrow">Leistungen</span>
+        <h2>Was ich <em>fotografiere</em></h2>
+        <p class="muted">Von Business-Portraits über Hochzeiten bis zu Rettungsschwimmer-Wettkämpfen: Ich bin als Fotograf in Scherz, Brugg, Lenzburg, Baden, Aarau und der ganzen Schweiz für dich unterwegs.</p>
+      </div>
+      <div class="services">
+        {SERVICES.map((s, i) => (
+          <article class="service reveal">
+            <span class="num">0{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.short}</p>
+          </article>
+        ))}
+      </div>
+      <p style="margin-top:2rem"><a class="btn" href={url('/leistungen/')}>Alle Leistungen</a></p>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container split">
+      <Image src={about} alt="Sven Rohr, Fotograf aus Scherz im Aargau, in den Bergen" widths={[500, 900]} sizes="(max-width: 860px) 100vw, 50vw" class="reveal" />
+      <div class="reveal">
+        <span class="eyebrow">Über mich</span>
+        <h2>Hallo, ich bin <em>Sven</em></h2>
+        <p>Seit {SITE.since} fotografiere ich mit grosser Leidenschaft. Was als Hobby begann, ist heute meine grosse Begeisterung: Menschen, Events, Fahrzeuge und Sport so festzuhalten, dass die Bilder auch Jahre später noch Emotionen wecken.</p>
+        <p class="muted">Hochzeiten, Rettungsschwimmer-Wettkämpfe, Berufsmessen, Portrait- und Eventshootings – und regelmässig begleite ich eine Band bei ihren Auftritten.</p>
+        <div class="stats">
+          <div><strong>{new Date().getFullYear() - SITE.since}+</strong><span>Jahre Erfahrung</span></div>
+          <div><strong>6</strong><span>Fotografie-Bereiche</span></div>
+          <div><strong>AG</strong><span>& ganze Schweiz</span></div>
+        </div>
+        <p style="margin-top:2rem"><a class="btn" href={url('/uber-mich/')}>Mehr über mich</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container narrow reveal">
+      <span class="eyebrow">Let's shoot</span>
+      <h2>Bereit für dein <em>Shooting?</em></h2>
+      <p class="muted">Erzähl mir von deiner Idee – ich melde mich mit einem unverbindlichen Angebot.</p>
+      <a class="btn solid" href={url('/kontakt/')}>Jetzt anfragen</a>
+    </div>
+  </section>
+</Layout>

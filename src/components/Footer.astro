@@ -1,0 +1,25 @@
+---
+import { SITE } from '../data/site';
+import { url } from '../data/url';
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="brand-name">Sven Rohr</p>
+      <p class="muted">Fotograf in {SITE.city}, Kanton {SITE.region}.<br />Portrait · Hochzeit · Event · Sport · Konzert · Fahrzeug</p>
+    </div>
+    <address>
+      {SITE.person}<br />
+      {SITE.street}<br />
+      {SITE.zip} {SITE.city}<br />
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </address>
+    <div class="footer-links">
+      <a href={SITE.instagram} rel="me noopener" target="_blank">Instagram</a>
+      <a href={SITE.linkedin} rel="me noopener" target="_blank">LinkedIn</a>
+      <a href={url('/impressum/')}>Impressum</a>
+      <a href={url('/datenschutz/')}>Datenschutz</a>
+    </div>
+  </div>
+  <div class="container copyright">© {new Date().getFullYear()} {SITE.name}. Alle Rechte vorbehalten.</div>
+</footer>

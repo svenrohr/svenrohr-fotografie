@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../data/site';
+---
+<Layout title="Impressum" description="Impressum von Sven Rohr Fotografie, Scherz AG." noindex>
+  <section class="page-hero">
+    <div class="container narrow prose">
+      <h1>Impressum</h1>
+      <p>{SITE.person}<br />{SITE.street}<br />{SITE.zip} {SITE.city}<br />Schweiz</p>
+      <p>E-Mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <h2>Urheberrecht</h2>
+      <p>Alle Fotos und Texte auf dieser Website sind urheberrechtlich geschützt und dürfen ohne ausdrückliche Genehmigung von {SITE.person} nicht verwendet werden.</p>
+      <h2>Haftung für Links</h2>
+      <p>Für die Inhalte externer Links wird keine Haftung übernommen. Für den Inhalt der verlinkten Seiten sind ausschliesslich deren Betreiber verantwortlich.</p>
+    </div>
+  </section>
+</Layout>

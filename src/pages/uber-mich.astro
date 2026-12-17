@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../data/site';
+import { url } from '../data/url';
+import about from '../assets/site/about.webp';
+import hero from '../assets/site/hero.webp';
+
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: { '@type': 'Person', name: SITE.person, jobTitle: 'Fotograf', address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: 'CH' } },
+};
+---
+<Layout
+  title="Über mich – Sven Rohr, Fotograf aus Scherz AG"
+  description="Sven Rohr fotografiert seit 2020 mit Leidenschaft: Menschen, Events, Fahrzeuge und Sport. Fotograf aus Scherz im Kanton Aargau."
+  image={about}
+  schema={[profile]}
+>
+  <section class="page-hero">
+    <div class="container split">
+      <div class="reveal">
+        <span class="eyebrow">Über mich</span>
+        <h1>Hallo, ich bin <em>Sven</em></h1>
+        <p>Seit {SITE.since} fotografiere ich mit grosser Leidenschaft. Was als Hobby begann, hat sich zu einer echten Begeisterung entwickelt. Mein Ziel ist es, die Fotografie eines Tages zu meinem Beruf zu machen und mit einzigartigen Bildern Menschen zu berühren.</p>
+        <p>Am liebsten fotografiere ich Menschen, Events, Fahrzeuge und Sportanlässe. Mir ist wichtig, echte Momente und Erinnerungen festzuhalten, die auch Jahre später noch Emotionen wecken.</p>
+      </div>
+      <Image src={about} alt="Sven Rohr, Fotograf, mit Kamera in den Bergen" widths={[500, 900]} sizes="(max-width: 860px) 100vw, 50vw" loading="eager" class="reveal" />
+    </div>
+  </section>
+  <section class="section-alt">
+    <div class="container split">
+      <Image src={hero} alt="Sven Rohr fotografiert an einem Event" widths={[500, 900]} sizes="(max-width: 860px) 100vw, 50vw" class="reveal" style="max-height:700px;object-fit:cover" />
+      <div class="reveal">
+        <span class="eyebrow">Erfahrung</span>
+        <h2>Projekte & <em>Leidenschaft</em></h2>
+        <p>Zu meinen bisherigen Projekten gehören Hochzeiten, Rettungsschwimmer-Wettkämpfe, Berufsmessen, Portraitshootings und Eventshootings. Zudem fotografiere ich regelmässig eine Band – an ihren Auftritten und Events.</p>
+        <p>Ich bin oft in der Natur, in den Bergen oder an Events unterwegs. Qualität, Kreativität und eine angenehme Zusammenarbeit mit meinen Kundinnen und Kunden sind mir besonders wichtig.</p>
+        <p>Hast du Interesse an einem Shooting oder planst du ein Projekt? Dann freue ich mich, von dir zu hören.</p>
+        <a class="btn solid" href={url('/kontakt/')}>Zusammenarbeiten</a>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { FAQ } from '../data/site';
+import { url } from '../data/url';
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Layout
+  title="FAQ – Häufige Fragen zum Fotoshooting"
+  description="Antworten auf häufige Fragen: Wo fotografiert Sven Rohr, welche Shootings gibt es, wie buche ich, was kostet ein Fotoshooting im Aargau?"
+  schema={[faqSchema]}
+>
+  <section class="page-hero">
+    <div class="container narrow">
+      <span class="eyebrow">FAQ</span>
+      <h1>Häufige <em>Fragen</em></h1>
+      <div class="faq">
+        {FAQ.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+      <p style="margin-top:3rem"><a class="btn solid" href={url('/kontakt/')}>Frage stellen</a></p>
+    </div>
+  </section>
+</Layout>

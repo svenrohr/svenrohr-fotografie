@@ -1,0 +1,131 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600-italic.css';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, SERVICES } from '../data/site';
+import { url } from '../data/url';
+import heroImg from '../assets/site/hero.webp';
+import aboutImg from '../assets/site/about.webp';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: ImageMetadata;
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { title, description = SITE.description, image = heroImg, schema = [], noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} – Fotograf im Aargau | Portrait, Hochzeit, Event`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site).href;
+const portrait = await getImage({ src: aboutImg, width: 800, format: 'jpg' });
+const home = new URL(url('/'), Astro.site).href;
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': ['ProfessionalService', 'LocalBusiness'],
+  '@id': `${home}#business`,
+  name: SITE.name,
+  alternateName: ['Sven Rohr Photography', 'svenrohr_photography'],
+  description: SITE.description,
+  url: home,
+  image: ogUrl,
+  logo: ogUrl,
+  email: SITE.email,
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.street,
+    postalCode: SITE.zip,
+    addressLocality: SITE.city,
+    addressRegion: SITE.region,
+    addressCountry: SITE.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng },
+  areaServed: SITE.areas.map((name) => ({ '@type': 'Place', name })),
+  founder: { '@id': `${home}#person` },
+  sameAs: [SITE.instagram, SITE.linkedin, 'https://www.svenrohr-fotografie.ch/'],
+  knowsAbout: ['Fotografie', 'Portraitfotografie', 'Hochzeitsfotografie', 'Eventfotografie', 'Sportfotografie', 'Konzertfotografie', 'Fahrzeugfotografie'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Fotografie-Leistungen',
+    itemListElement: SERVICES.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.title, description: s.text, areaServed: 'Kanton Aargau, Schweiz' },
+    })),
+  },
+};
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${home}#person`,
+  name: SITE.person,
+  jobTitle: 'Fotograf',
+  image: new URL(portrait.src, Astro.site).href,
+  email: SITE.email,
+  address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: SITE.country },
+  worksFor: { '@id': `${home}#business` },
+  sameAs: [SITE.instagram, SITE.linkedin],
+};
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${home}#website`,
+  name: SITE.name,
+  url: home,
+  inLanguage: 'de-CH',
+  publisher: { '@id': `${home}#business` },
+};
+const ld = [business, person, website, ...schema];
+---
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <meta name="author" content={SITE.person} />
+    <meta name="geo.region" content="CH-AG" />
+    <meta name="geo.placename" content={SITE.city} />
+    <meta name="geo.position" content={`${SITE.geo.lat};${SITE.geo.lng}`} />
+    <meta name="ICBM" content={`${SITE.geo.lat}, ${SITE.geo.lng}`} />
+    <meta name="theme-color" content="#0e0e0d" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_CH" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <link rel="alternate" type="text/plain" title="LLM summary" href={url('/llms.txt')} />
+    {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Zum Inhalt springen</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>
