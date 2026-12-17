@@ -9,7 +9,7 @@ export function getStaticPaths() {
   return PROJECTS.map((p, i) => ({ params: { slug: p.slug }, props: { project: p, next: PROJECTS[(i + 1) % PROJECTS.length] } }));
 }
 const { project: p, next } = Astro.props;
-const imgs = await Promise.all(p.images.map(async (im) => ({ ...im, full: (await getImage({ src: im.src, width: 2000, format: 'webp' })).src })));
+const imgs = await Promise.all(p.images.map(async (im) => ({ ...im, full: (await getImage({ src: im.src, width: 2500, format: 'webp', quality: 92 })).src })));
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'ImageGallery',
@@ -27,7 +27,7 @@ const schema = {
   </section>
   <section class="wrap">
     <div class="rounded" style="aspect-ratio: 16/8">
-      <Image src={p.cover.src} alt={p.cover.alt} widths={[800, 1400, 2200]} sizes="100vw" loading="eager" />
+      <Image src={p.cover.src} alt={p.cover.alt} widths={[640, 1080, 1600, 2048, 2500]} quality={92} sizes="100vw" loading="eager" />
     </div>
   </section>
   <section class="section wrap">
@@ -42,7 +42,7 @@ const schema = {
   <section class="wrap" style="padding-bottom: clamp(50px, 6vw, 90px)">
     <div class="gallery" data-gallery>
       {imgs.map((im) => (
-        <a href={im.full}><Image src={im.src} alt={im.alt} widths={[500, 900]} sizes="(max-width: 800px) 100vw, 50vw" /></a>
+        <a href={im.full}><Image src={im.src} alt={im.alt} widths={[640, 1080, 1600, 2048, 2500]} quality={92} sizes="(max-width: 800px) 100vw, 50vw" /></a>
       ))}
     </div>
   </section>

@@ -21,7 +21,7 @@ interface Props {
 const { title, description = SITE.description, image = heroImg, schema = [], noindex = false, hideFooter = false } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} – Fotograf im Aargau | Portrait, Hochzeit, Event`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const og = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const og = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 90 });
 const ogUrl = new URL(og.src, Astro.site).href;
 const portrait = await getImage({ src: aboutImg, width: 800, format: 'jpg' });
 const home = new URL(url('/'), Astro.site).href;
@@ -155,16 +155,6 @@ const ld = [business, person, website, ...schema];
         addEventListener('scroll', onScroll, { passive: true });
       });
 
-      // Parallax im Hero
-      document.querySelectorAll<HTMLElement>('[data-parallax] img').forEach((img) => {
-        const box = img.parentElement!;
-        const onScroll = () => {
-          const r = box.getBoundingClientRect();
-          img.style.transform = `scale(1.12) translateY(${Math.max(-6, Math.min(6, (-r.top / innerHeight) * 8))}%)`;
-        };
-        onScroll();
-        addEventListener('scroll', onScroll, { passive: true });
-      });
     </script>
   </body>
 </html>
