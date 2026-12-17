@@ -169,6 +169,7 @@ details.faq p { margin: 16px 0 0; max-width: 44em; color: var(--ink); font-size:
 .gallery { columns: 2 380px; column-gap: 30px; }
 .gallery a { display: block; margin-bottom: 30px; break-inside: avoid; border-radius: var(--radius); overflow: hidden; cursor: zoom-in; }
 .gallery img { width: 100%; }
+.gallery a.small { margin-inline: auto; }
 .lightbox { position: fixed; inset: 0; background: rgba(10,10,10,.96); z-index: 200; display: none; align-items: center; justify-content: center; }
 .lightbox.open { display: flex; }
 .lightbox img { max-width: 92vw; max-height: 88vh; width: auto; border-radius: 6px; }
@@ -198,3 +199,4 @@ details.faq p { margin: 16px 0 0; max-width: 44em; color: var(--ink); font-size:
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .marquee-track { animation: none; } }
 @media (max-width: 860px) { .hero-media { height: 62svh; min-height: 0; } }
+.cover img { object-position: center 22%; }

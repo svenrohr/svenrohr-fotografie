@@ -48,7 +48,7 @@ const raw: Omit<Project, 'cover'>[] = [
     title: 'Business Portraits',
     category: 'Portrait',
     description: 'Einheitliche, sympathische Mitarbeiterportraits für ein Unternehmen – auf neutralem Hintergrund, mit natürlichem Lächeln und professionellem Auftritt für Website, LinkedIn und Medien.',
-    images: p(53, 48, 49, 54, 55, 57, 50, 51, 52, 56, 58, 59),
+    images: p(54, 50, 52, 56, 58, 59, 48, 53, 49, 55, 57, 51),
   },
   {
     slug: 'car-meet-am-pass',

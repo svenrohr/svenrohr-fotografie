@@ -1,0 +1,10 @@
+---
+// Wie <Image>, aber nie grösser als das Original (kein Hochrechnen = keine Unschärfe).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+type Props = Record<string, any> & { src: ImageMetadata; alt: string; widths?: number[] };
+const { src, widths = [640, 1080, 1600, 2048, 2500], ...rest } = Astro.props;
+const list = [...new Set([...widths.filter((w) => w < src.width), src.width])];
+---
+<Image src={src} widths={list} quality={92} {...rest} />

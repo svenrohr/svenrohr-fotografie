@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import Img from '../components/Img.astro';
 import Layout from '../layouts/Layout.astro';
 import Marquee from '../components/Marquee.astro';
 import { SITE } from '../data/site';
@@ -21,8 +21,8 @@ const profile = {
   </section>
   <section class="wrap">
     <div class="two-col">
-      <div class="rounded" style="aspect-ratio: 4/5"><Image src={about} alt="Sven Rohr, Fotograf aus Scherz, mit Kamera in den Bergen" widths={[640, 1080, 1600, 2048, 2500]} quality={92} sizes="(max-width: 800px) 100vw, 50vw" loading="eager" /></div>
-      <div class="rounded" style="aspect-ratio: 4/5"><Image src={hero} alt="Sven Rohr fotografiert an einem Event" widths={[640, 1080, 1600, 2048, 2500]} quality={92} sizes="(max-width: 800px) 100vw, 50vw" loading="eager" /></div>
+      <div class="rounded" style="aspect-ratio: 4/5"><Img src={about} alt="Sven Rohr, Fotograf aus Scherz, mit Kamera in den Bergen" sizes="(max-width: 800px) 100vw, 50vw" loading="eager" /></div>
+      <div class="rounded" style="aspect-ratio: 4/5"><Img src={hero} alt="Sven Rohr fotografiert an einem Event" sizes="(max-width: 800px) 100vw, 50vw" loading="eager" /></div>
     </div>
   </section>
   <section class="section wrap">
@@ -45,7 +45,7 @@ const profile = {
         <p>Hast du Interesse an einem Shooting oder planst du ein Projekt? Dann freue ich mich, von dir zu hören.</p>
         <a class="btn light" href={url('/kontakt/')} style="margin-top: 22px">Zusammenarbeiten</a>
       </div>
-      <div class="img"><Image src={kontakt} alt="Sven Rohr fotografiert Autos an einer Passstrasse" widths={[640, 1080, 1600, 2048, 2500]} quality={92} sizes="(max-width: 860px) 100vw, 45vw" /></div>
+      <div class="img"><Img src={kontakt} alt="Sven Rohr fotografiert Autos an einer Passstrasse" sizes="(max-width: 860px) 100vw, 45vw" /></div>
     </div>
   </section>
   <Marquee variant="big" items={['Portfolio ansehen']} speed="25s" href={url('/portfolio/')} />

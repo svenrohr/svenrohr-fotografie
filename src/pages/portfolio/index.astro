@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import Img from '../../components/Img.astro';
 import Layout from '../../layouts/Layout.astro';
 import { PROJECTS } from '../../data/projects';
 import { url } from '../../data/url';
@@ -26,7 +26,7 @@ const gallery = {
     <div class="projects">
       {PROJECTS.map((p) => (
         <a class="card reveal" href={url(`/portfolio/${p.slug}/`)}>
-          <div class="card-img"><Image src={p.cover.src} alt={p.cover.alt} widths={[640, 1080, 1600, 2048, 2500]} quality={92} sizes="(max-width: 760px) 100vw, 50vw" /></div>
+          <div class="card-img"><Img src={p.cover.src} alt={p.cover.alt} sizes="(max-width: 760px) 100vw, 50vw" /></div>
           <h3>{p.title}</h3>
           <p>{p.description.split('.')[0]}.</p>
           <div class="pills">{p.tags.map((t) => <span class="pill">{t}</span>)}</div>
