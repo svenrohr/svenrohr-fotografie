@@ -145,30 +145,91 @@ const ld = [business, person, website, ...schema];
       sync();
     </script>
     <script>
-      // Scroll-Effekte: --s = Fortschritt im Einstieg, --v = wie weit ein Element ins Bild gekommen ist (beide 0 bis 1).
+      // Scroll-Effekte. Computer: --s = Fortschritt im Einstieg, --v = wie weit ein Element ins Bild gekommen ist (beide 0 bis 1).
+      // Handy/Tablet (.lite): nur Verschieben, Skalieren und Deckkraft, damit der Grafikchip alles flüssig zeichnet.
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const track = document.querySelector<HTMLElement>('[data-poster]');
         const items = [...document.querySelectorAll<HTMLElement>('.about h2, .block .giant, .work-img, .faq-grid > div, .next .giant, .gallery a, .site-links li')];
         const clamp = (n: number) => Math.min(1, Math.max(0, n));
+        const lite = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
         document.documentElement.classList.add('fx');
-        const run = () => {
-          const h = innerHeight;
-          if (track) {
-            const t = track.getBoundingClientRect();
-            const way = track.classList.contains('sub') ? t.height : t.height - h;
-            track.style.setProperty('--s', clamp(-t.top / Math.max(1, way)).toFixed(4));
-          }
-          const tops = items.map((el) => el.getBoundingClientRect().top);
-          items.forEach((el, i) => {
-            const v = clamp((h - tops[i]) / (h * 0.55));
-            el.style.setProperty('--v', (1 - (1 - v) ** 3).toFixed(4));
-          });
+        if (lite) {
+          document.documentElement.classList.add('lite');
+          const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+            if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }), { rootMargin: '0px 0px -10% 0px' });
+          items.forEach((el) => io.observe(el));
+          if (track) posterLite(track);
+        } else {
+          const run = () => {
+            const h = innerHeight;
+            if (track) {
+              const t = track.getBoundingClientRect();
+              const way = track.classList.contains('sub') ? t.height : t.height - h;
+              track.style.setProperty('--s', clamp(-t.top / Math.max(1, way)).toFixed(4));
+            }
+            const tops = items.map((el) => el.getBoundingClientRect().top);
+            items.forEach((el, i) => {
+              const v = clamp((h - tops[i]) / (h * 0.55));
+              el.style.setProperty('--v', (1 - (1 - v) ** 3).toFixed(4));
+            });
+          };
+          let tick = false;
+          const ask = () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; run(); }); } };
+          addEventListener('scroll', ask, { passive: true });
+          addEventListener('resize', ask);
+          run();
+        }
+      }
+
+      function posterLite(track: HTMLElement) {
+        const sub = track.classList.contains('sub');
+        const w = innerWidth > 900 ? 42 : 90;
+        const fade = sub ? 0.5556 : 0.2857;
+        const out = (dir: number): Keyframe[] => [{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: `${dir * 30 * fade}vw 0`, offset: fade }, { opacity: 0, translate: `${dir * 30 * fade}vw 0` }];
+        // Kreis wächst quadratisch
+        const start = sub ? 0.05 : 0.08, grow = sub ? 1.96 : 2.32, full = start + Math.sqrt(1 / grow);
+        const sun: Keyframe[] = [{ transform: 'scale(0)' }];
+        for (let i = 0; i <= 10; i++) sun.push({ transform: `scale(${((i / 10) ** 2).toFixed(4)})`, offset: start + (full - start) * i / 10 });
+        sun.push({ transform: 'scale(1)' });
+        const moves: [string, Keyframe[]][] = [
+          ['.w1', [{ transform: 'translateX(0)' }, { transform: `translateX(-${w}vw)` }]],
+          ['.w2', [{ transform: 'translateX(0)' }, { transform: `translateX(${w}vw)` }]],
+          ['.poster-me', [{ scale: '1' }, { scale: sub ? '1.16' : '1.38' }]],
+          ['.poster-sun', sun],
+          ['.poster-click', [{ opacity: 0, translate: '0 45vh' }, { opacity: 0, translate: '0 45vh', offset: 0.5 }, { opacity: 1, translate: '0 0', offset: 0.9167 }, { opacity: 1, translate: '0 0' }]],
+          ['.poster-quote, .poster-place', out(-1)],
+          ['.poster-name, .poster-cta', out(1)],
+        ];
+        // Neue Browser koppeln die Animation selbst ans Scrollen, bei älteren setzen wir nur die Zeit.
+        const VT = (window as any).ViewTimeline;
+        const range = sub ? 'exit-crossing' : 'contain';
+        const opt: any = VT
+          ? { fill: 'both', timeline: new VT({ subject: track, axis: 'block', inset: '0px 0px' }), rangeStart: `${range} 0%`, rangeEnd: `${range} 100%` }
+          : { fill: 'both', duration: 1000 };
+        const anims = moves.flatMap(([sel, kf]) => [...track.querySelectorAll<HTMLElement>(sel)].map((el) => el.animate(kf, opt)));
+        const poster = track.querySelector<HTMLElement>('.poster')!;
+        if (sub) anims.push(poster.animate([{ opacity: 1 }, { opacity: 0, offset: 0.4 }, { opacity: 0 }], { ...opt, pseudoElement: '::after' }));
+        if (VT) return;
+        anims.forEach((a) => a.pause());
+        let top = 0, way = 1, width = 0, last = -1, tick = false;
+        const measure = () => {
+          width = innerWidth;
+          const t = track.getBoundingClientRect();
+          top = t.top + scrollY;
+          way = Math.max(1, sub ? t.height : t.height - innerHeight);
         };
-        let tick = false;
-        const ask = () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; run(); }); } };
-        addEventListener('scroll', ask, { passive: true });
-        addEventListener('resize', ask);
-        run();
+        const run = () => {
+          tick = false;
+          const s = Math.min(1, Math.max(0, (scrollY - top) / way));
+          if (s !== last) { last = s; anims.forEach((a) => { a.currentTime = s * 1000; }); }
+        };
+        measure(); run();
+        addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(run); } }, { passive: true });
+        // Die Adressleiste ändert nur die Höhe: dann nicht neu messen, sonst springt es
+        addEventListener('resize', () => { if (innerWidth !== width) { measure(); run(); } });
       }
     </script>
   </body>

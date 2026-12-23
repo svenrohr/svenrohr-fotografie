@@ -23,14 +23,14 @@ import { url } from '../data/url';
 </div>
 <script>
   const cards = [...document.querySelectorAll<HTMLElement>('[data-stack] .stack-card')];
-  const mq = matchMedia('(min-width: 901px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)');
+  const mq = matchMedia('(min-width: 901px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) and (pointer: fine)');
   const run = () => cards.forEach((c, i) => {
     const next = cards[i + 1];
     const p = mq.matches && next ? Math.min(1, Math.max(0, 1 - next.getBoundingClientRect().top / innerHeight)) : 0;
     c.style.setProperty('--p', p.toFixed(3));
   });
   let tick = false;
-  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { run(); tick = false; }); } }, { passive: true });
+  addEventListener('scroll', () => { if (mq.matches && !tick) { tick = true; requestAnimationFrame(() => { run(); tick = false; }); } }, { passive: true });
   addEventListener('resize', run);
   run();
 </script>
