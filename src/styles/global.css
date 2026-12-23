@@ -180,7 +180,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
 @media (max-width: 480px) { .form { grid-template-columns: minmax(0, 1fr); } .points { grid-template-columns: 1fr; } .foot-cols > div { grid-column: 1 / -1; } .foot-cols { font-size: 15px; column-gap: 14px; } .cta-link .wide { display: none; } .cta-link .narrow { display: inline; } .foot-bottom a:first-child { margin-left: 0; } .places { font-size: 21px; gap: 14px 12px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
-/* Startseite im Poster-Stil: Hellgrau, Kupfer, Montserrat fett/leicht */
+/* Poster-Stil (alle Seiten): Hellgrau, Kupfer, Montserrat fett/leicht */
 .fin { --bg: #eee; --soft: #e6e5e4; --field: #dcdad8; --muted: #55524f; --accent: #bd7038; --display: 'Montserrat Variable', 'Helvetica Neue', Arial, sans-serif; --sans: 'Montserrat Variable', 'Helvetica Neue', Arial, sans-serif; }
 [data-theme='dark'] .fin { --bg: #151312; --soft: #1d1a18; --field: #2a2623; --muted: #b5afa9; --accent: #cf864f; }
 .fin .giant, .fin .title-m, .fin .title-s { color: var(--accent); font-weight: 800; letter-spacing: -.045em; line-height: 1; }
@@ -192,7 +192,6 @@ h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
 .fin .note { font: 600 17px/1.4 var(--sans); color: var(--muted); }
 .fin .site-footer .note { color: #a9adb0; }
 @media (min-width: 901px) { .fin .nav { left: 45vw; gap: 2.2vw; font-size: clamp(14px, 1.2vw, 18px); } .fin .cta-link { font-size: clamp(14px, 1.2vw, 18px); } }
-.fin .par { display: none; }
 .fin .statement { font-size: clamp(22px, 2.5vw, 46px); font-weight: 500; }
 .fin .places { font-weight: 700; font-size: clamp(16px, 1.35vw, 25px); color: var(--accent); }
 .fin .btn { background: var(--accent); color: #fff; font-weight: 700; }
@@ -258,4 +257,53 @@ h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
   .fx .poster { top: 64px; }
   .fx .poster-word .w1 { transform: translateX(calc(var(--s) * -90vw)); } .fx .poster-word .w2 { transform: translateX(calc(var(--s) * 90vw)); }
   .fx .poster-click { top: 60px; font-size: 29vw; }
+}
+
+/* Unterseiten: Poster-Kopf */
+.poster-track.sub, .fx .poster-track.sub { height: auto; }
+.sub .poster, .fx .sub .poster { position: relative; top: 0; --word: min(var(--w), 31svh); height: 90vh; height: 90svh; }
+.sub .poster-me { height: var(--h); top: var(--t); transform: translateX(var(--x)); animation-name: sub-in; }
+@keyframes sub-in { from { transform: translate(var(--x), 7%); } }
+.sub .at-left .poster-me { left: 0; } .sub .at-right .poster-me { left: 100%; }
+.sub .at-left .poster-quote { left: auto; right: var(--pad); }
+.sub .at-right .poster-name { right: auto; left: var(--pad); }
+.sub .poster-quote { max-width: 23em; }
+@media (min-width: 901px) { .sub .poster-quote { font-size: clamp(14px, 1vw, 20px); bottom: calc(57% + var(--word) * .37 + 3vh); } }
+@media (min-width: 901px) { .sub .word-left .poster-word { text-align: left; padding-left: calc(var(--pad) - .5vw); } .sub .word-right .poster-word { text-align: right; padding-right: calc(var(--pad) + 1vw); } }
+.sub .poster-word .w1 { white-space: pre; }
+.fx .sub .poster-me { scale: calc(1 + var(--s) * .16); }
+.fx .sub .at-left .poster-me { transform-origin: 0 50%; } .fx .sub .at-right .poster-me { transform-origin: 100% 50%; }
+.fx .sub .poster-sun { --p: max(0, var(--s) - .05); transform: scale(min(1, var(--p) * var(--p) * 1.1)); }
+.fx .sub .poster-quote, .fx .sub .poster-name, .fx .sub .poster-cta { opacity: calc(1 - var(--s) * 1.8); }
+
+.fin { --serif: 'Montserrat Variable', 'Helvetica Neue', Arial, sans-serif; }
+.fin .crumbs ol { font: 500 16px/1.4 var(--sans); } .fin .crumbs { margin-bottom: 0; }
+.crumb-bar { padding: 28px var(--pad); } .crumb-bar .statement { margin: clamp(40px, 5vw, 90px) 0 clamp(20px, 3vw, 50px); }
+.crumb-bar + .about { padding-top: clamp(40px, 5vw, 90px); }
+.about .statement-s { margin: 28px 0 32px; font-weight: 500; font-size: clamp(19px, 1.6vw, 28px); }
+.page-head .crumbs + .giant { margin-top: 30px; }
+.header .only-menu { display: none; }
+.fin .others a { font-weight: 800; }
+.fin .title-m a:hover { opacity: .65; }
+
+.site-links { padding: clamp(60px, 7vw, 130px) var(--pad); background: var(--bg); overflow-x: clip; }
+.site-links a { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 40px; padding: .1em 0; color: var(--accent); text-transform: uppercase; transition: translate .3s, color .3s; }
+.site-links b { font-weight: 800; font-size: 6.6vw; line-height: 1.12; letter-spacing: -.045em; }
+.site-links span { font-weight: 500; font-size: clamp(14px, 1.15vw, 21px); line-height: 1.4; color: var(--muted); text-transform: none; text-align: right; max-width: 19em; }
+.site-links a:hover { translate: 2vw 0; color: var(--ink); }
+.fx .site-links li { opacity: var(--v, 1); translate: calc((1 - var(--v, 1)) * -18vw) 0; }
+.fx .next { overflow-x: clip; } .fx .next .giant { translate: calc((1 - var(--v, 1)) * 38vw) 0; }
+.fx .gallery a { clip-path: inset(calc((1 - var(--v, 1)) * 14%) calc((1 - var(--v, 1)) * 10%)); }
+@media (max-width: 900px) {
+  .open .nav .only-menu { display: inline; } .open .nav { font-weight: 800; font-size: 11.5vw; letter-spacing: -.04em; color: var(--accent); }
+  .sub .poster, .fx .sub .poster { --word: var(--wm); top: 0; height: calc(100svh - 64px); }
+  .sub .poster-me { height: auto; width: min(var(--mw), 62svh); max-width: none; top: auto; bottom: 0; }
+  .sub .poster-me { top: calc(150px + var(--wm) * 1.05); bottom: auto; }
+  .sub .at-left .poster-name, .sub .at-center .poster-name { right: var(--pad); }
+  .sub .at-left .poster-quote { left: var(--pad); right: auto; }
+  .site-links a { flex-direction: column; padding: .5em 0; } .site-links b { font-size: 12.5vw; line-height: 1; } .site-links span { text-align: left; }
+}
+@media (max-width: 900px) {
+  /* Motiv läuft unten weich aus, damit der Text darauf lesbar bleibt */
+  .sub .poster::after { content: ''; position: absolute; inset: auto 0 0; height: 200px; background: linear-gradient(to top, var(--bg) 42%, transparent); opacity: calc(1 - var(--s, 0) * 2.5); }
 }

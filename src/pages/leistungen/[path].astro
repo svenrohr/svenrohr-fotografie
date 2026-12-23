@@ -13,7 +13,7 @@ export function getStaticPaths() {
 }
 const { s } = Astro.props;
 const img = SERVICE_IMAGES[s.slug];
-const projects = s.projects.map((slug) => PROJECTS.find((p) => p.slug === slug)!);
+const projects = s.projects.map((slug) => PROJECTS.find((x) => x.slug === slug)!);
 const others = SERVICE_PAGES.filter((o) => o.slug !== s.slug);
 const service = {
   '@context': 'https://schema.org',
@@ -34,31 +34,44 @@ const faq = {
 };
 import Giant from '../../components/Giant.astro';
 import ProjectGrid from '../../components/ProjectGrid.astro';
+import FaqGrid from '../../components/FaqGrid.astro';
+import Poster from '../../components/Poster.astro';
+import { SERVICE_POSTERS } from '../../data/servicePosters';
+const p = SERVICE_POSTERS[s.slug];
 ---
 <Layout title={s.metaTitle} description={s.description} image={img.src} schema={[service, faq]}>
-  <section class="halves">
-    <div class="halves-img"><Img src={img.src} alt={img.alt} sizes="(max-width: 900px) 100vw, 45vw" loading="eager" fetchpriority="high" /></div>
-    <div class="halves-text">
-      <Breadcrumb items={[{ label: 'Leistungen', href: '/leistungen/' }, { label: s.title, href: s.href }]} />
-      <h1 class="title-m">{s.role.replace('fotograf', '')}<br />fotograf<br /> im Aargau</h1>
+  <Poster word={p.word} joined duo={['fotograf', 'im Aargau']} img={p.img} alt={p.alt} side={p.side} align={p.align} h={p.h} top={p.top} shift={p.shift} mobile={p.mobile}
+    title={p.title} text={s.short} />
+  <div class="crumb-bar"><Breadcrumb items={[{ label: 'Leistungen', href: '/leistungen/' }, { label: s.title, href: s.href }]} /></div>
+  <section class="about">
+    <div>
+      <h2 class="title-s duo"><b>{p.title[0]}</b> <span>{p.title[1]}</span></h2>
       <p class="statement-s">{s.intro}</p>
       <a class="btn" href={url('/kontakt/')}>Shooting anfragen</a>
-      <div class="copy gap-m"><p>{s.text}</p></div>
-      <p class="note gap-s">(Dazu gehört)</p>
-      <ul class="points">{s.points.map((p) => <li>{p}</li>)}</ul>
-      <p class="note gap-m">(Häufige Fragen)</p>
-      {s.faq.map((f) => <div class="qa"><h2>{f.q}</h2><p>{f.a}</p></div>)}
     </div>
+    <div>
+      <div class="copy"><p>{s.text}</p></div>
+      <p class="note gap-s">Dazu gehört</p>
+      <ul class="points">{s.points.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </section>
+  <div class="full-img"><Img src={img.src} alt={img.alt} sizes="100vw" /></div>
+  <section class="block">
+    <div class="block-head">
+      <div class="notes"><span class="note">Gut zu wissen</span></div>
+      <Giant text="Fragen" />
+    </div>
+    <FaqGrid items={s.faq} />
   </section>
   <section class="block soft">
     <div class="block-head">
-      <div class="notes"><span class="note">(Aus dem Portfolio)</span></div>
+      <div class="notes"><span class="note">Aus dem Portfolio</span></div>
       <Giant text="Einblicke" />
     </div>
     <ProjectGrid projects={projects} />
   </section>
   <section class="block-head others">
-    <p class="note">(Weitere Leistungen)</p>
+    <p class="note">Weitere Leistungen</p>
     <ul>{others.map((o) => <li><a class="title-s" href={url(o.href)}>{o.title}</a></li>)}</ul>
   </section>
 </Layout>

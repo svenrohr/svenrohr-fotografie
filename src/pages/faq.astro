@@ -8,15 +8,14 @@ const faqSchema = {
   '@type': 'FAQPage',
   mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
-import Giant from '../components/Giant.astro';
 import FaqGrid from '../components/FaqGrid.astro';
+import Poster from '../components/Poster.astro';
+import rot from '../assets/frei/rot.webp';
 ---
 <Layout title="FAQ – Häufige Fragen zum Fotoshooting" description="Antworten auf häufige Fragen: Wo fotografiert Sven Rohr, welche Shootings gibt es, wie buche ich, was kostet ein Fotoshooting im Aargau?" schema={[faqSchema]}>
-  <section class="page-head">
-    <Breadcrumb items={[{ label: 'FAQ', href: '/faq/' }]} />
-    <Giant as="h1" text="Häufige Fragen" />
-    <p class="statement">Das Wichtigste, bevor wir zusammen losziehen.</p>
-  </section>
+  <Poster word={['Fra', 'gen']} duo={['und', 'Antworten']} img={rot} alt="Sven Rohr fotografiert mit Teleobjektiv" side="right" align="left" h={128} top={18} shift="-122%" mobile="66vw"
+    title={['Gut zu', 'wissen']} text="Das Wichtigste, bevor wir zusammen losziehen." strong="Häufige Fragen zum Shooting" />
+  <div class="crumb-bar"><Breadcrumb items={[{ label: 'FAQ', href: '/faq/' }]} /></div>
   <FaqGrid items={FAQ} />
   <p class="center"><a class="btn" href={url('/kontakt/')}>Frage stellen</a></p>
 </Layout>

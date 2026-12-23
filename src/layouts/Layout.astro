@@ -1,17 +1,16 @@
 ---
-import '@fontsource/anton';
-import '@fontsource-variable/inter';
-import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/montserrat';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
+import SiteLinks from '../components/SiteLinks.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../data/site';
 import { SERVICE_PAGES } from '../data/servicePages';
 import { url, abs, absAsset, BUSINESS_ID, PERSON_ID } from '../data/url';
 import logoImg from '../assets/site/logo.png';
-import antonFont from '@fontsource/anton/files/anton-latin-400-normal.woff2?url';
+import mainFont from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
 import heroImg from '../assets/site/hero.webp';
 import aboutImg from '../assets/site/about.webp';
 
@@ -22,9 +21,8 @@ interface Props {
   schema?: Record<string, unknown>[];
   noindex?: boolean;
   hideFooter?: boolean;
-  bodyClass?: string;
 }
-const { title, description = SITE.description, image = heroImg, schema = [], noindex = false, hideFooter = false, bodyClass } = Astro.props;
+const { title, description = SITE.description, image = heroImg, schema = [], noindex = false, hideFooter = false } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.name}` : `Fotograf Aargau – Portrait, Event & Sport | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 90 });
@@ -103,7 +101,7 @@ const ld = [business, person, website, ...schema];
     <meta name="geo.placename" content={SITE.city} />
     <meta name="geo.position" content={`${SITE.geo.lat};${SITE.geo.lng}`} />
     <meta name="ICBM" content={`${SITE.geo.lat}, ${SITE.geo.lng}`} />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#eeeeee" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_CH" />
@@ -119,17 +117,18 @@ const ld = [business, person, website, ...schema];
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogUrl} />
 
-    <link rel="preload" as="font" type="font/woff2" href={antonFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={mainFont} crossorigin />
     <script is:inline>try { if (localStorage.theme === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
     <link rel="alternate" type="text/plain" title="LLM summary" href={url('/llms.txt')} />
     {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   </head>
-  <body class={bodyClass}>
+  <body class="fin">
     <a class="skip" href="#main">Zum Inhalt springen</a>
     <Header />
     <main id="main"><slot /></main>
+    <SiteLinks />
     {!hideFooter && <Footer />}
     <div class="theme-fixed"><ThemeToggle /></div>
     <script>
@@ -143,6 +142,33 @@ const ld = [business, person, website, ...schema];
         sync();
       }));
       sync();
+    </script>
+    <script>
+      // Scroll-Effekte: --s = Fortschritt im Einstieg, --v = wie weit ein Element ins Bild gekommen ist (beide 0 bis 1).
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const track = document.querySelector<HTMLElement>('[data-poster]');
+        const items = [...document.querySelectorAll<HTMLElement>('.about h2, .block .giant, .work-img, .faq-grid > div, .next .giant, .gallery a, .site-links li')];
+        const clamp = (n: number) => Math.min(1, Math.max(0, n));
+        document.documentElement.classList.add('fx');
+        const run = () => {
+          const h = innerHeight;
+          if (track) {
+            const t = track.getBoundingClientRect();
+            const way = track.classList.contains('sub') ? t.height : t.height - h;
+            track.style.setProperty('--s', clamp(-t.top / Math.max(1, way)).toFixed(4));
+          }
+          const tops = items.map((el) => el.getBoundingClientRect().top);
+          items.forEach((el, i) => {
+            const v = clamp((h - tops[i]) / (h * 0.55));
+            el.style.setProperty('--v', (1 - (1 - v) ** 3).toFixed(4));
+          });
+        };
+        let tick = false;
+        const ask = () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; run(); }); } };
+        addEventListener('scroll', ask, { passive: true });
+        addEventListener('resize', ask);
+        run();
+      }
     </script>
   </body>
 </html>

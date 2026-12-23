@@ -8,13 +8,12 @@ import FaqGrid from '../components/FaqGrid.astro';
 import { SITE, FAQ } from '../data/site';
 import { PROJECTS } from '../data/projects';
 import { url } from '../data/url';
-import sven from '../assets/site/sven-frei.webp';
-import '@fontsource-variable/montserrat';
+import sven from '../assets/frei/sven.webp';
 
 const featured = ['schwimmsport', 'car-meet-am-pass', 'portrait-mit-pferd', 'nachts-an-der-tankstelle', 'business-portraits', 'bergseen'].map((s) => PROJECTS.find((p) => p.slug === s)!);
 const places = ['Brugg', 'Lenzburg', 'Baden', 'Aarau', 'Wildegg', 'Schinznach'];
 ---
-<Layout bodyClass="fin">
+<Layout>
   <div class="poster-track" data-poster>
   <section class="poster">
     <h1>
@@ -76,28 +75,3 @@ const places = ['Brugg', 'Lenzburg', 'Baden', 'Aarau', 'Wildegg', 'Schinznach'];
     <p class="center"><a class="btn" href={url('/kontakt/')}>Shooting anfragen</a></p>
   </section>
 </Layout>
-
-<script>
-  // Scroll-Effekte: --s = Fortschritt im Einstieg, --v = wie weit ein Element ins Bild gekommen ist (beide 0 bis 1).
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const track = document.querySelector<HTMLElement>('[data-poster]')!;
-    const items = [...document.querySelectorAll<HTMLElement>('.about h2, .block .giant, .work-img, .faq-grid > div')];
-    const clamp = (n: number) => Math.min(1, Math.max(0, n));
-    document.documentElement.classList.add('fx');
-    const run = () => {
-      const h = innerHeight;
-      const t = track.getBoundingClientRect();
-      track.style.setProperty('--s', clamp(-t.top / Math.max(1, t.height - h)).toFixed(4));
-      const tops = items.map((el) => el.getBoundingClientRect().top);
-      items.forEach((el, i) => {
-        const v = clamp((h - tops[i]) / (h * 0.55));
-        el.style.setProperty('--v', (1 - (1 - v) ** 3).toFixed(4));
-      });
-    };
-    let tick = false;
-    const ask = () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; run(); }); } };
-    addEventListener('scroll', ask, { passive: true });
-    addEventListener('resize', ask);
-    run();
-  }
-</script>

@@ -10,8 +10,9 @@ const gallery = {
   name: 'Portfolio – Sven Rohr Fotografie',
   hasPart: PROJECTS.map((p) => ({ '@type': 'ImageGallery', name: p.title, description: p.description, url: abs(`/portfolio/${p.slug}/`) })),
 };
-import Giant from '../../components/Giant.astro';
 import ProjectGrid from '../../components/ProjectGrid.astro';
+import Poster from '../../components/Poster.astro';
+import start from '../../assets/frei/start.webp';
 ---
 <Layout
   title="Portfolio – Fotografie aus dem Aargau"
@@ -19,10 +20,8 @@ import ProjectGrid from '../../components/ProjectGrid.astro';
   image={PROJECTS[0].cover.src}
   schema={[gallery]}
 >
-  <section class="page-head">
-    <Breadcrumb items={[{ label: 'Portfolio', href: '/portfolio/' }]} />
-    <Giant as="h1" text="Portfolio" />
-    <p class="statement">Sport, Portraits, Fahrzeuge, Landschaften und Städte: meine Arbeiten seit 2020.</p>
-  </section>
+  <Poster word={['Port', 'folio.']} duo={['Sven', 'Rohr']} img={start} alt="Schwimmer schlägt am Beckenrand an" h={124} top={13} shift="-42%" mobile="88vw"
+    title={['Seit', '2020']} text="Sport, Portraits, Fahrzeuge, Landschaften und Städte." strong={`${PROJECTS.length} Projekte`} />
+  <div class="crumb-bar"><Breadcrumb items={[{ label: 'Portfolio', href: '/portfolio/' }]} /></div>
   <ProjectGrid projects={PROJECTS} />
 </Layout>

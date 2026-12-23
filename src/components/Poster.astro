@@ -1,0 +1,39 @@
+---
+// Kopf der Unterseiten im Stil der Startseite: grosses Wort, Motiv freigestellt davor.
+import type { ImageMetadata } from 'astro';
+import Img from './Img.astro';
+import { url } from '../data/url';
+interface Props {
+  /** Ein Teil oder zwei Teile (am Handy zwei Zeilen) */
+  word: string[];
+  /** Zusatz in der Überschrift: fett / leicht */
+  duo: [string, string];
+  /** true: Wort und Zusatz gehören ohne Abstand zusammen (Portrait + fotograf) */
+  joined?: boolean;
+  img: ImageMetadata; alt: string;
+  side?: 'left' | 'center' | 'right';
+  /** Höhe/Oben in % der Fläche, Verschiebung, Breite am Handy */
+  h: number; top: number; shift?: string; mobile?: string;
+  /** Ausrichtung des Worts am Computer */
+  align?: 'left' | 'center' | 'right';
+  title: [string, string]; text: string; strong?: string;
+}
+const { word, duo, joined = false, img, alt, side = 'center', align = 'center', h, top, shift, mobile = '88vw', title, text, strong } = Astro.props;
+const em = (w: string) => [...w.toUpperCase()].reduce((s, c) => s + ('MW'.includes(c) ? 0.95 : 'I.!'.includes(c) ? 0.3 : 'FETL'.includes(c) ? 0.62 : c === ' ' ? 0.25 : 0.76), 0);
+const size = Math.min(19, (align === 'left' ? 69 : 86) / em(word.join(''))).toFixed(2);
+const sizeM = Math.min(29, 88 / Math.max(...word.map(em))).toFixed(2);
+const x = shift ?? { left: '0%', center: '-50%', right: '-100%' }[side];
+---
+<div class="poster-track sub" data-poster>
+  <section class:list={['poster', `at-${side}`, `word-${align}`]} style={`--w:${size}vw;--wm:${sizeM}vw;--h:${h}%;--t:${top}%;--x:${x};--mw:${mobile}`}>
+    <h1><span class="poster-word"><span class="w1">{word[0]}</span>{word[1] && <Fragment><br class="narrow" /><span class="w2">{word[1]}</span></Fragment>}</span>{!joined && ' '}<span class="poster-name duo"><b>{duo[0]}</b> <span>{duo[1]}</span></span></h1>
+    <span class="poster-sun" aria-hidden="true"></span>
+    <div class="poster-quote">
+      <p class="duo-line"><b>{title[0]}</b> {title[1]}</p>
+      <p>{text}</p>
+      {strong && <p><strong>{strong}</strong></p>}
+    </div>
+    {side === 'center' && <a class="poster-cta" href={url('/kontakt/')}>Shooting buchen</a>}
+    <Img class="poster-me" src={img} alt={alt} widths={[500, 800, 1200]} sizes="(max-width: 900px) 95vw, 70vh" loading="eager" fetchpriority="high" />
+  </section>
+</div>

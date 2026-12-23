@@ -1,0 +1,17 @@
+---
+// Grosse Links zu allen Seiten, vor dem Footer (die aktuelle Seite fehlt).
+import { url } from '../data/url';
+import { PROJECTS } from '../data/projects';
+import { SERVICE_PAGES } from '../data/servicePages';
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '').replace(/\/?$/, '/');
+const links = [
+  { href: '/portfolio/', label: 'Portfolio', text: `${PROJECTS.length} Projekte aus Sport, Portrait, Fahrzeug und Natur` },
+  { href: '/leistungen/', label: 'Leistungen', text: `${SERVICE_PAGES.length} Bereiche, vom Portrait bis zum Konzert` },
+  { href: '/uber-mich/', label: 'Über mich', text: 'Wer hinter der Kamera steht' },
+  { href: '/faq/', label: 'Fragen', text: 'Ablauf, Preise und Lieferung' },
+  { href: '/kontakt/', label: 'Kontakt', text: 'Shooting anfragen und buchen' },
+].filter((l) => l.href !== path);
+---
+<nav class="site-links" aria-label="Weitere Seiten">
+  <ul>{links.map((l) => <li><a href={url(l.href)}><b>{l.label}</b><span>{l.text}</span></a></li>)}</ul>
+</nav>

@@ -11,18 +11,19 @@ const list = {
   name: 'Leistungen von Sven Rohr Fotografie',
   itemListElement: SERVICE_PAGES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.title, url: abs(s.href) })),
 };
-import Giant from '../../components/Giant.astro';
 import ServiceStack from '../../components/ServiceStack.astro';
+import Poster from '../../components/Poster.astro';
+import ruecken from '../../assets/frei/ruecken.webp';
 ---
 <Layout
   title="Leistungen – Fotograf im Aargau"
   description="Fotograf im Aargau: Portraitfotografie, Business-Headshots, Event- und Firmenfotografie, Sport-, Konzert- und Fahrzeugfotografie in Brugg, Lenzburg, Baden und Aarau."
   schema={[list]}
 >
-  <section class="page-head">
-    <Breadcrumb items={[{ label: 'Leistungen', href: '/leistungen/' }]} />
-    <Giant as="h1" text="Leistungen" />
+  <Poster word={['Leis', 'tungen.']} duo={['Fotograf', 'im Aargau']} img={ruecken} alt="Sven Rohr fotografiert, von hinten gesehen" h={128} top={17} shift="-46%" mobile="62vw"
+    title={['Was ich', 'fotografiere']} text="Für Privatpersonen, Paare, Vereine und Unternehmen." strong="Brugg, Lenzburg, Baden, Aarau" />
+  <div class="crumb-bar"><Breadcrumb items={[{ label: 'Leistungen', href: '/leistungen/' }]} />
     <p class="statement">Fotograf aus {SITE.city} für Privatpersonen, Paare, Vereine und Unternehmen: in Brugg, Lenzburg, Baden, Aarau und in der ganzen Schweiz.</p>
-  </section>
+  </div>
   <ServiceStack />
 </Layout>

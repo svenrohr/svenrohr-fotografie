@@ -39,9 +39,9 @@ import Giant from '../../components/Giant.astro';
     <Giant as="h1" text={p.title} max={16} />
     <p class="statement">{p.description}</p>
     <dl class="meta">
-      <div><dt class="note">(Bereich)</dt><dd>{p.category}</dd></div>
-      <div><dt class="note">(Themen)</dt><dd>{p.tags.join(', ')}</dd></div>
-      <div><dt class="note">(Bilder)</dt><dd>{p.images.length}</dd></div>
+      <div><dt class="note">Bereich</dt><dd>{p.category}</dd></div>
+      <div><dt class="note">Themen</dt><dd>{p.tags.join(', ')}</dd></div>
+      <div><dt class="note">Bilder</dt><dd>{p.images.length}</dd></div>
     </dl>
   </section>
   <div class="full-img"><Img src={p.cover.src} alt={p.cover.alt} sizes="100vw" loading="eager" fetchpriority="high" /></div>
@@ -51,7 +51,7 @@ import Giant from '../../components/Giant.astro';
     ))}
   </div>
   <a class="next" href={url(`/portfolio/${next.slug}/`)}>
-    <span class="note">(Nächstes Projekt)</span>
+    <span class="note">Nächstes Projekt</span>
     <Giant text={next.title} max={13} />
   </a>
   <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Bildansicht">

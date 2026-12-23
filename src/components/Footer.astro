@@ -7,10 +7,10 @@ import { url } from '../data/url';
 <footer class="site-footer">
   <Giant as="p" text="Sven Rohr" max={19.5} class="nowrap" aria-hidden="true" />
   <div class="foot-cols">
-    <nav aria-label="Seiten"><p class="note"><i class="par">(</i>Seiten<i class="par">)</i></p><a href={url('/portfolio/')}>Portfolio</a><a href={url('/leistungen/')}>Leistungen</a><a href={url('/uber-mich/')}>Über mich</a><a href={url('/faq/')}>FAQ</a><a href={url('/kontakt/')}>Kontakt</a></nav>
-    <nav aria-label="Leistungen"><p class="note"><i class="par">(</i>Leistungen<i class="par">)</i></p>{SERVICE_PAGES.map((s) => <a href={url(s.href)}>{s.title}</a>)}</nav>
-    <div><p class="note"><i class="par">(</i>Kontakt<i class="par">)</i></p><a href={`mailto:${SITE.email}`}>{SITE.email}</a><p>{SITE.street}<br />{SITE.zip} {SITE.city}</p></div>
-    <div><p class="note"><i class="par">(</i>Social<i class="par">)</i></p><a href={SITE.instagram} target="_blank" rel="me noopener">Instagram</a><a href={SITE.linkedin} target="_blank" rel="me noopener">LinkedIn</a></div>
+    <nav aria-label="Seiten"><p class="note">Seiten</p><a href={url('/portfolio/')}>Portfolio</a><a href={url('/leistungen/')}>Leistungen</a><a href={url('/uber-mich/')}>Über mich</a><a href={url('/faq/')}>FAQ</a><a href={url('/kontakt/')}>Kontakt</a></nav>
+    <nav aria-label="Leistungen"><p class="note">Leistungen</p>{SERVICE_PAGES.map((s) => <a href={url(s.href)}>{s.title}</a>)}</nav>
+    <div><p class="note">Kontakt</p><a href={`mailto:${SITE.email}`}>{SITE.email}</a><p>{SITE.street}<br />{SITE.zip} {SITE.city}</p></div>
+    <div><p class="note">Social</p><a href={SITE.instagram} target="_blank" rel="me noopener">Instagram</a><a href={SITE.linkedin} target="_blank" rel="me noopener">LinkedIn</a></div>
   </div>
   <div class="foot-bottom">
     <span>© {new Date().getFullYear()} Sven Rohr Fotografie</span>

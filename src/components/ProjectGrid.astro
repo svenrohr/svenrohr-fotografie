@@ -9,7 +9,7 @@ const { projects } = Astro.props;
   {projects.map((p) => (
     <a class="work-item" href={url(`/portfolio/${p.slug}/`)}>
       <div class="work-img"><Img src={p.cover.src} alt={p.cover.alt} sizes="(max-width: 700px) 100vw, 50vw" /></div>
-      <div class="work-text"><h3>{p.title}</h3><span class="note"><i class="par">(</i>{p.category}<i class="par">)</i></span></div>
+      <div class="work-text"><h3>{p.title}</h3><span class="note">{p.category}</span></div>
     </a>
   ))}
 </div>

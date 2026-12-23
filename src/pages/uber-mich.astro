@@ -12,27 +12,28 @@ const profile = {
   '@type': 'ProfilePage',
   mainEntity: PERSON_ID,
 };
-import Giant from '../components/Giant.astro';
+import Poster from '../components/Poster.astro';
+import knie from '../assets/frei/knie.webp';
 ---
 <Layout title="Über mich – Sven Rohr, Fotograf aus Scherz AG" description="Sven Rohr fotografiert seit 2020 mit Leidenschaft: Menschen, Events, Fahrzeuge und Sport. Fotograf aus Scherz im Kanton Aargau." image={about} schema={[profile]}>
-  <section class="page-head">
-    <Breadcrumb items={[{ label: 'Über mich', href: '/uber-mich/' }]} />
-    <Giant as="h1" text="Ich bin Sven" class="nowrap" max={15.5} />
+  <Poster word={['Ich bin ', 'Sven.']} duo={['Fotograf', 'aus Scherz']} img={knie} alt="Sven Rohr fotografiert in der Hocke" h={74} top={26} shift="-52%" mobile="86vw"
+    title={['Seit', String(SITE.since)]} text="Was als Hobby begann, ist zu einer echten Begeisterung geworden." />
+  <div class="crumb-bar"><Breadcrumb items={[{ label: 'Über mich', href: '/uber-mich/' }]} />
     <p class="statement">Seit {SITE.since} fotografiere ich mit grosser Leidenschaft. Was als Hobby begann, ist zu einer echten Begeisterung geworden.</p>
-  </section>
+  </div>
   <div class="full-img"><Img src={kontakt} alt="Sven Rohr fotografiert Autos an einer Passstrasse" sizes="100vw" loading="eager" /></div>
   <section class="halves">
     <div class="halves-img"><Img src={about} alt="Sven Rohr, Fotograf aus Scherz, mit Kamera in den Bergen" sizes="(max-width: 900px) 100vw, 45vw" /></div>
     <div class="halves-text no-nav">
-      <p class="note">(Mein Ziel)</p>
-      <h2 class="title-s">Bilder,<br /> die<br /> berühren.</h2>
+      <p class="note">Mein Ziel</p>
+      <h2 class="title-s duo"><b>Bilder,</b> <span>die berühren.</span></h2>
       <div class="copy">
         <p>Ich möchte die Fotografie eines Tages zu meinem Beruf machen und Menschen mit einzigartigen Bildern begeistern.</p>
         <p>Am liebsten fotografiere ich Menschen, Events, Fahrzeuge und Sportanlässe. Mir ist wichtig, echte Momente und Erinnerungen festzuhalten, die auch Jahre später noch Emotionen wecken. Jede Aufnahme erzählt ihre eigene Geschichte, und genau das fasziniert mich an der Fotografie.</p>
       </div>
-      <p class="note gap-m">(Bisherige Projekte)</p>
+      <p class="note gap-m">Bisherige Projekte</p>
       <div class="copy"><p>Ich habe Rettungsschwimmer-Wettkämpfe, Berufsmessen und zahlreiche Portrait- und Eventshootings begleitet. Zudem fotografiere ich regelmässig eine Band an ihren Auftritten und Events.</p></div>
-      <p class="note gap-m">(Unterwegs)</p>
+      <p class="note gap-m">Unterwegs</p>
       <div class="copy"><p>Mit meiner Kamera bin ich oft in der Natur, in den Bergen oder an Events. Qualität, Kreativität und eine angenehme Zusammenarbeit sind mir besonders wichtig.</p></div>
       <a class="btn" href={url('/kontakt/')}>Zusammenarbeiten</a>
     </div>

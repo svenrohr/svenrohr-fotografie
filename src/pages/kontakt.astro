@@ -1,5 +1,4 @@
 ---
-import Img from '../components/Img.astro';
 import Layout from '../layouts/Layout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import { SITE, SERVICES } from '../data/site';
@@ -11,14 +10,22 @@ const contact = {
   name: 'Kontakt – Sven Rohr Fotografie',
   mainEntity: BUSINESS_ID,
 };
+import Poster from '../components/Poster.astro';
+import sven from '../assets/frei/sven.webp';
 ---
 <Layout title="Kontakt – Fotoshooting buchen" description="Fotoshooting im Aargau buchen: Kontaktiere Fotograf Sven Rohr aus Scherz für Portrait, Event, Sport oder Fahrzeugfotografie." image={kontakt} schema={[contact]}>
-  <section class="halves">
-    <div class="halves-img"><Img src={kontakt} alt="Sven Rohr fotografiert Autos an einer Passstrasse" sizes="(max-width: 900px) 100vw, 45vw" loading="eager" fetchpriority="high" /></div>
-    <div class="halves-text">
-      <Breadcrumb items={[{ label: 'Kontakt', href: '/kontakt/' }]} />
-      <h1 class="title-l">Let's<br /> shoot</h1>
-      <p class="statement-s">Erzähl mir von deiner Idee. Ich melde mich in der Regel innert 48 Stunden.</p>
+  <Poster word={['Kon', 'takt.']} duo={['Sven', 'Rohr']} img={sven} alt="Fotograf Sven Rohr mit Kamera und Rucksack" h={122} top={23} shift="-47%"
+    title={['Lass uns', 'loslegen']} text="Erzähl mir von deiner Idee." strong="Antwort in der Regel innert 48 Stunden" />
+  <div class="crumb-bar"><Breadcrumb items={[{ label: 'Kontakt', href: '/kontakt/' }]} /></div>
+  <section class="about">
+    <div>
+      <h2 class="title-s duo"><b>Erzähl mir</b> <span>deine Idee.</span></h2>
+      <dl class="meta">
+        <div><dt class="note">E-Mail</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+        <div><dt class="note">Standort</dt><dd>{SITE.street}, {SITE.zip} {SITE.city}</dd></div>
+        <div><dt class="note">Social</dt><dd><a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a>, <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a></dd></div>
+      </dl>
+    </div>
       <form class="form" data-form>
         <input name="name" required autocomplete="name" placeholder="Dein Name" aria-label="Dein Name" />
         <input name="email" type="email" required autocomplete="email" placeholder="Deine E-Mail" aria-label="Deine E-Mail" />
@@ -28,12 +35,6 @@ const contact = {
         <button class="btn" type="submit">Anfrage senden</button>
         <p>Das Formular öffnet dein E-Mail-Programm.</p>
       </form>
-      <dl class="meta">
-        <div><dt class="note">(E-Mail)</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
-        <div><dt class="note">(Standort)</dt><dd>{SITE.street}, {SITE.zip} {SITE.city}</dd></div>
-        <div><dt class="note">(Social)</dt><dd><a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a>, <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a></dd></div>
-      </dl>
-    </div>
   </section>
 </Layout>
 <script define:vars={{ email: SITE.email }}>
