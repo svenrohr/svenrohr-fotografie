@@ -39,7 +39,7 @@ const raw: Omit<Project, 'cover'>[] = [
     tags: ['Sportfotografie', 'Hallenbad', 'Team'],
     title: 'Schwimmsport',
     category: 'Sport',
-    description: 'Kraul, Spritzwasser und Jubel im Ziel: Eine Serie aus dem Hallenbad, die zeigt, wie viel Kraft und Emotion in jedem Rennen steckt – vom Teamfoto bis zum letzten Zug.',
+    description: 'Kraul, Spritzwasser und Jubel im Ziel: Eine Serie aus dem Hallenbad, die zeigt, wie viel Kraft und Emotion in jedem Rennen steckt, vom Teamfoto bis zum letzten Zug.',
     images: p(68, 69, 64, 65, 66, 60, 61),
   },
   {
@@ -47,7 +47,7 @@ const raw: Omit<Project, 'cover'>[] = [
     tags: ['Business-Portrait', 'Mitarbeiterfotos', 'Headshots'],
     title: 'Business Portraits',
     category: 'Portrait',
-    description: 'Einheitliche, sympathische Mitarbeiterportraits für ein Unternehmen – auf neutralem Hintergrund, mit natürlichem Lächeln und professionellem Auftritt für Website, LinkedIn und Medien.',
+    description: 'Einheitliche, sympathische Mitarbeiterportraits für ein Unternehmen, auf neutralem Hintergrund, mit natürlichem Lächeln und professionellem Auftritt für Website, LinkedIn und Medien.',
     images: p(54, 50, 52, 56, 58, 59, 48, 53, 49, 55, 57, 51),
   },
   {
@@ -55,7 +55,7 @@ const raw: Omit<Project, 'cover'>[] = [
     tags: ['Fahrzeugfotografie', 'Event', 'Outdoor'],
     title: 'Car Meet am Pass',
     category: 'Fahrzeuge',
-    description: 'Tuning-Autos, Passstrassen und Bergkulisse: Unterwegs mit der Car-Community – von der Fahrt über den Pass bis zum Shooting im Grünen.',
+    description: 'Tuning-Autos, Passstrassen und Bergkulisse: Unterwegs mit der Car-Community, von der Fahrt über den Pass bis zum Shooting im Grünen.',
     images: [{ src: carSilver, alt: 'Silberner VW Golf im Grünen – Fahrzeugfotografie Sven Rohr' }, ...p(20, 19, 21), { src: carGreen, alt: 'Grüner VW Golf mit offener Motorhaube am Car-Event – Sven Rohr Fotografie' }],
   },
   {
@@ -71,7 +71,7 @@ const raw: Omit<Project, 'cover'>[] = [
     tags: ['Stadtfotografie', 'Architektur'],
     title: 'Zürich von oben',
     category: 'Städte',
-    description: 'Die Stadt im Morgenlicht: Blicke über Dächer, Türme und Hochhäuser – Zürich als Mischung aus Altstadt, Moderne und See.',
+    description: 'Die Stadt im Morgenlicht: Blicke über Dächer, Türme und Hochhäuser. Zürich als Mischung aus Altstadt, Moderne und See.',
     images: p(28, 27, 29, 31, 33, 30),
   },
   {
@@ -79,7 +79,7 @@ const raw: Omit<Project, 'cover'>[] = [
     tags: ['Landschaft', 'Natur', 'Alpen'],
     title: 'Bergseen',
     category: 'Landschaft',
-    description: 'Türkisfarbene Seen, klare Luft und Gipfel im Hintergrund. Ich bin oft in den Bergen unterwegs – diese Serie zeigt einige meiner liebsten Orte.',
+    description: 'Türkisfarbene Seen, klare Luft und Gipfel im Hintergrund. Ich bin oft in den Bergen unterwegs. Diese Serie zeigt einige meiner liebsten Orte.',
     images: p(8, 7, 12, 13, 16, 2, 3),
   },
   {
@@ -119,7 +119,7 @@ const raw: Omit<Project, 'cover'>[] = [
     tags: ['Landschaft', 'Natur'],
     title: 'Abendstimmung',
     category: 'Landschaft',
-    description: 'Dunst über den Hügeln, Sonnenstrahlen und goldene Felder – die ruhigen Momente kurz vor Sonnenuntergang.',
+    description: 'Dunst über den Hügeln, Sonnenstrahlen und goldene Felder: die ruhigen Momente kurz vor Sonnenuntergang.',
     images: p(47, 46, 4, 41, 42, 43, 44, 45),
   },
   {

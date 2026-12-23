@@ -1,10 +1,8 @@
 ---
-import Img from '../../components/Img.astro';
 import Layout from '../../layouts/Layout.astro';
 import { SITE } from '../../data/site';
 import { SERVICE_PAGES } from '../../data/servicePages';
-import { SERVICE_IMAGES } from '../../data/serviceImages';
-import { url, abs } from '../../data/url';
+import { abs } from '../../data/url';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 
 const list = {
@@ -13,30 +11,18 @@ const list = {
   name: 'Leistungen von Sven Rohr Fotografie',
   itemListElement: SERVICE_PAGES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.title, url: abs(s.href) })),
 };
+import Giant from '../../components/Giant.astro';
+import ServiceStack from '../../components/ServiceStack.astro';
 ---
 <Layout
   title="Leistungen – Fotograf im Aargau"
   description="Fotograf im Aargau: Portraitfotografie, Business-Headshots, Event- und Firmenfotografie, Sport-, Konzert- und Fahrzeugfotografie in Brugg, Lenzburg, Baden und Aarau."
   schema={[list]}
 >
-  <section class="page-head wrap">
+  <section class="page-head">
     <Breadcrumb items={[{ label: 'Leistungen', href: '/leistungen/' }]} />
-    <h1 style="margin-top:18px">Was ich fotografiere</h1>
-    <p>Als Fotograf aus {SITE.city} im Kanton Aargau begleite ich Privatpersonen, Paare, Vereine und Unternehmen – in Brugg, Lenzburg, Baden, Aarau und in der ganzen Schweiz.</p>
+    <Giant as="h1" text="Leistungen" />
+    <p class="statement">Fotograf aus {SITE.city} für Privatpersonen, Paare, Vereine und Unternehmen: in Brugg, Lenzburg, Baden, Aarau und in der ganzen Schweiz.</p>
   </section>
-  <section class="wrap" style="padding-bottom: clamp(70px, 9vw, 130px)">
-    <div class="rows">
-      {SERVICE_PAGES.map((s, i) => (
-        <article class="row reveal" id={s.slug}>
-          <div>
-            <span class="bracket">0{i + 1}</span>
-            <h2 class="h-md" style="margin: 14px 0 20px"><a href={url(s.href)}>{s.title}</a></h2>
-            <p>{s.text}</p>
-            <a class="btn" href={url(s.href)} style="margin-top: 10px">Mehr zur {s.title}</a>
-          </div>
-          <div class="rounded" style="aspect-ratio: 3/2"><Img src={SERVICE_IMAGES[s.slug].src} alt={SERVICE_IMAGES[s.slug].alt} sizes="(max-width: 760px) 100vw, 50vw" /></div>
-        </article>
-      ))}
-    </div>
-  </section>
+  <ServiceStack />
 </Layout>

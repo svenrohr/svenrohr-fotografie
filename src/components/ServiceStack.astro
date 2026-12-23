@@ -1,0 +1,36 @@
+---
+// Leistungen als Karten, die beim Scrollen übereinander gleiten.
+import Img from './Img.astro';
+import { SERVICE_PAGES } from '../data/servicePages';
+import { SERVICE_IMAGES } from '../data/serviceImages';
+import { url } from '../data/url';
+---
+<div class="stack" data-stack>
+  {SERVICE_PAGES.map((s) => (
+    <article class="stack-card" id={s.slug}>
+      <div class="stack-inner">
+        <a class="stack-img" href={url(s.href)} tabindex="-1" aria-hidden="true"><Img src={SERVICE_IMAGES[s.slug].src} alt="" sizes="(max-width: 900px) 100vw, 50vw" /></a>
+        <div class="stack-text">
+          <h3 class="title-m">{s.path.replace('fotografie', '')}<br />fotografie</h3>
+          <p class="statement-s">{s.short}</p>
+          <p class="note">(Dazu gehört)</p>
+          <ul class="points">{s.points.slice(0, 4).map((p) => <li>{p}</li>)}</ul>
+          <a class="link" href={url(s.href)}>Mehr zur {s.title}</a>
+        </div>
+      </div>
+    </article>
+  ))}
+</div>
+<script>
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-stack] .stack-card')];
+  const mq = matchMedia('(min-width: 901px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)');
+  const run = () => cards.forEach((c, i) => {
+    const next = cards[i + 1];
+    const p = mq.matches && next ? Math.min(1, Math.max(0, 1 - next.getBoundingClientRect().top / innerHeight)) : 0;
+    c.style.setProperty('--p', p.toFixed(3));
+  });
+  let tick = false;
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { run(); tick = false; }); } }, { passive: true });
+  addEventListener('resize', run);
+  run();
+</script>

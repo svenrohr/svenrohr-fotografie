@@ -13,36 +13,26 @@ const contact = {
 };
 ---
 <Layout title="Kontakt – Fotoshooting buchen" description="Fotoshooting im Aargau buchen: Kontaktiere Fotograf Sven Rohr aus Scherz für Portrait, Event, Sport oder Fahrzeugfotografie." image={kontakt} schema={[contact]}>
-  <section class="page-head wrap">
-    <Breadcrumb items={[{ label: 'Kontakt', href: '/kontakt/' }]} />
-    <h1 style="margin-top:18px">Let's shoot</h1>
-    <p>Erzähl mir von deiner Idee, deinem Anlass oder Projekt. Ich melde mich in der Regel innert 48 Stunden.</p>
-  </section>
-  <section class="wrap" style="padding-bottom: clamp(70px, 9vw, 130px)">
-    <div class="two-col">
-      <div>
-        <form class="form" data-form>
-          <div class="two">
-            <label>Name<input name="name" required autocomplete="name" /></label>
-            <label>E-Mail<input name="email" type="email" required autocomplete="email" /></label>
-          </div>
-          <div class="two">
-            <label>Art des Shootings
-              <select name="art">{SERVICES.map((s) => <option>{s.title}</option>)}<option>Anderes</option></select>
-            </label>
-            <label>Wunschdatum<input name="datum" type="date" /></label>
-          </div>
-          <label>Nachricht<textarea name="nachricht" rows="6" required></textarea></label>
-          <button class="btn" type="submit">Anfrage senden</button>
-          <p style="font-size:14px; color: var(--muted)">Das Formular öffnet dein E-Mail-Programm. Oder schreib direkt an <a href={`mailto:${SITE.email}`} style="text-decoration:underline">{SITE.email}</a>.</p>
-        </form>
-        <div class="rows" style="margin-top: 50px">
-          <div class="row"><span class="bracket">E-Mail</span><a href={`mailto:${SITE.email}`} style="color: var(--fg)">{SITE.email}</a></div>
-          <div class="row"><span class="bracket">Standort</span><span style="color: var(--fg)">{SITE.street}, {SITE.zip} {SITE.city}</span></div>
-          <div class="row"><span class="bracket">Social</span><span style="color: var(--fg)"><a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a> · <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a></span></div>
-        </div>
-      </div>
-      <div class="rounded" style="aspect-ratio: 3/4"><Img src={kontakt} alt="Sven Rohr fotografiert Autos an einer Passstrasse" sizes="(max-width: 800px) 100vw, 50vw" loading="eager" /></div>
+  <section class="halves">
+    <div class="halves-img"><Img src={kontakt} alt="Sven Rohr fotografiert Autos an einer Passstrasse" sizes="(max-width: 900px) 100vw, 45vw" loading="eager" fetchpriority="high" /></div>
+    <div class="halves-text">
+      <Breadcrumb items={[{ label: 'Kontakt', href: '/kontakt/' }]} />
+      <h1 class="title-l">Let's<br /> shoot</h1>
+      <p class="statement-s">Erzähl mir von deiner Idee. Ich melde mich in der Regel innert 48 Stunden.</p>
+      <form class="form" data-form>
+        <input name="name" required autocomplete="name" placeholder="Dein Name" aria-label="Dein Name" />
+        <input name="email" type="email" required autocomplete="email" placeholder="Deine E-Mail" aria-label="Deine E-Mail" />
+        <select name="art" aria-label="Art des Shootings">{SERVICES.map((s) => <option>{s.title}</option>)}<option>Anderes</option></select>
+        <input name="datum" type="date" aria-label="Wunschdatum" />
+        <textarea name="nachricht" rows="5" required placeholder="Deine Nachricht" aria-label="Deine Nachricht"></textarea>
+        <button class="btn" type="submit">Anfrage senden</button>
+        <p>Das Formular öffnet dein E-Mail-Programm.</p>
+      </form>
+      <dl class="meta">
+        <div><dt class="note">(E-Mail)</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+        <div><dt class="note">(Standort)</dt><dd>{SITE.street}, {SITE.zip} {SITE.city}</dd></div>
+        <div><dt class="note">(Social)</dt><dd><a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a>, <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a></dd></div>
+      </dl>
     </div>
   </section>
 </Layout>

@@ -21,32 +21,32 @@ export const SERVICES = [
   {
     slug: 'portrait',
     title: 'Portraitfotografie',
-    short: 'Natürliche Portraits, Business-Headshots und Paarshootings – draussen in der Natur oder on location.',
+    short: 'Natürliche Portraits, Business-Headshots und Paarshootings, draussen in der Natur oder on location.',
     text: 'Ob Bewerbungsfoto, Business-Portrait für LinkedIn, Paarshooting oder ein persönliches Outdoor-Shooting in den Bergen: Ich nehme mir Zeit, damit du dich vor der Kamera wohlfühlst und Bilder entstehen, die wirklich nach dir aussehen.',
   },
   {
     slug: 'event',
     title: 'Event- & Firmenfotografie',
     short: 'Firmenanlässe, Berufsmessen, Vereinsanlässe und Feiern professionell dokumentiert.',
-    text: 'Für Unternehmen, Vereine und Private fotografiere ich Anlässe, Messen und Feiern – mit Blick für Stimmung, Menschen und Details. Die Bilder eignen sich für Website, Social Media und Medienmitteilungen.',
+    text: 'Für Unternehmen, Vereine und Private fotografiere ich Anlässe, Messen und Feiern, mit Blick für Stimmung, Menschen und Details. Die Bilder eignen sich für Website, Social Media und Medienmitteilungen.',
   },
   {
     slug: 'sport',
     title: 'Sportfotografie',
-    short: 'Action, Tempo und Emotion – z. B. Rettungsschwimmer-Wettkämpfe und Sportanlässe.',
-    text: 'Sport lebt von Sekundenbruchteilen. Ich fotografiere Wettkämpfe und Sportevents mit schnellen Reflexen und schaffe Bilder voller Energie – für Vereine, Athletinnen und Athleten.',
+    short: 'Action, Tempo und Emotion, z. B. Rettungsschwimmer-Wettkämpfe und Sportanlässe.',
+    text: 'Sport lebt von Sekundenbruchteilen. Ich fotografiere Wettkämpfe und Sportevents mit schnellen Reflexen und schaffe Bilder voller Energie, für Vereine, Athletinnen und Athleten.',
   },
   {
     slug: 'konzert',
     title: 'Konzert- & Bandfotografie',
     short: 'Live-Auftritte, Promo-Shootings und Backstage-Momente für Bands und Musiker.',
-    text: 'Ich begleite regelmässig eine Band bei Auftritten und Events. Bühnenlicht, Bewegung und Atmosphäre einzufangen ist meine Leidenschaft – für Promo, Social Media und Erinnerungen.',
+    text: 'Ich begleite regelmässig eine Band bei Auftritten und Events. Bühnenlicht, Bewegung und Atmosphäre einzufangen ist meine Leidenschaft, für Promo, Social Media und Erinnerungen.',
   },
   {
     slug: 'fahrzeug',
     title: 'Fahrzeugfotografie',
-    short: 'Autos und Fahrzeuge in Szene gesetzt – für Private, Clubs und Händler.',
-    text: 'Vom Oldtimer bis zum Sportwagen: Ich setze Fahrzeuge mit passendem Licht und Location in Szene – ob für den Verkauf, als Erinnerung oder für Social Media.',
+    short: 'Autos und Fahrzeuge in Szene gesetzt, für Private, Clubs und Händler.',
+    text: 'Vom Oldtimer bis zum Sportwagen: Ich setze Fahrzeuge mit passendem Licht und Location in Szene, ob für den Verkauf, als Erinnerung oder für Social Media.',
   },
 ];
 
@@ -69,7 +69,7 @@ export const FAQ = [
   },
   {
     q: 'Wann erhalte ich meine Bilder?',
-    a: 'Du erhältst eine sorgfältige Auswahl professionell bearbeiteter Bilder in hoher Auflösung als Online-Galerie zum Download – je nach Umfang meist innert ein bis drei Wochen.',
+    a: 'Du erhältst eine sorgfältige Auswahl professionell bearbeiteter Bilder in hoher Auflösung als Online-Galerie zum Download, je nach Umfang meist innert ein bis drei Wochen.',
   },
   {
     q: 'Fotografierst du auch draussen?',

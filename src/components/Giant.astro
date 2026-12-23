@@ -1,0 +1,9 @@
+---
+// Riesiger Titel, der immer in die verfügbare Breite passt (Grösse aus der Länge des längsten Worts).
+interface Props { text: string; as?: 'h1' | 'h2' | 'p'; max?: number; class?: string; [k: string]: any }
+const { text, as: Tag = 'h2', max = 21, class: cls, ...rest } = Astro.props;
+const em = (w: string) => [...w.toUpperCase()].reduce((s, c) => s + ('MW'.includes(c) ? 0.68 : 'IJ.,\'!’'.includes(c) ? 0.27 : 0.485), 0);
+const longest = Math.max(...text.split(' ').map(em));
+const size = Math.min(max, 86 / longest).toFixed(2);
+---
+<Tag class:list={['giant', cls]} style={`--size:${size}vw`} {...rest}>{text}</Tag>

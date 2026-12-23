@@ -1,18 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Giant from '../components/Giant.astro';
 import { SITE } from '../data/site';
 ---
 <Layout title="Datenschutz" description="Datenschutzerklärung von Sven Rohr Fotografie." noindex>
-  <section class="page-head wrap" style="padding-bottom: clamp(70px, 9vw, 130px)">
+  <section class="page-head"><Giant as="h1" text="Datenschutz" max={14} /></section>
+  <section class="prose-wrap">
     <div class="prose">
-      <h1 style="margin-bottom:30px">Datenschutz&shy;erklärung</h1>
       <p>Verantwortlich für die Datenbearbeitung auf dieser Website ist {SITE.person}, {SITE.street}, {SITE.zip} {SITE.city}, <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Diese Erklärung richtet sich nach dem Schweizer Datenschutzgesetz (DSG).</p>
       <h2>Hosting</h2>
       <p>Diese Website wird über GitHub Pages (GitHub Inc., USA) bereitgestellt. Beim Aufruf der Seite werden technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit des Zugriffs sowie Browserinformationen durch den Hoster verarbeitet, um die Website auszuliefern und deren Sicherheit zu gewährleisten.</p>
       <h2>Kontaktaufnahme</h2>
       <p>Wenn du mich per E-Mail oder über das Kontaktformular (welches dein E-Mail-Programm öffnet) kontaktierst, werden deine Angaben ausschliesslich zur Bearbeitung deiner Anfrage verwendet und nicht an Dritte weitergegeben.</p>
       <h2>Cookies & Tracking</h2>
-      <p>Diese Website verwendet keine Cookies, keine Analyse- oder Trackingdienste und lädt keine externen Schriftarten.</p>
+      <p>Diese Website verwendet keine Cookies, keine Analyse- oder Trackingdienste und lädt keine externen Schriftarten. Wenn du das dunkle Design wählst, merkt sich dein Browser diese Einstellung lokal auf deinem Gerät. Sie wird nicht übertragen.</p>
       <h2>Externe Links</h2>
       <p>Die Website enthält Links zu Instagram und LinkedIn. Erst beim Anklicken werden Daten an die jeweiligen Anbieter übermittelt; es gelten deren Datenschutzbestimmungen.</p>
       <h2>Deine Rechte</h2>

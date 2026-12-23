@@ -2,7 +2,6 @@
 import { getImage } from 'astro:assets';
 import Img from '../../components/Img.astro';
 import Layout from '../../layouts/Layout.astro';
-import Marquee from '../../components/Marquee.astro';
 import { PROJECTS } from '../../data/projects';
 import { url, abs, absAsset, PERSON_ID } from '../../data/url';
 import Breadcrumb from '../../components/Breadcrumb.astro';
@@ -32,34 +31,29 @@ const schema = {
   })),
   keywords: p.tags.join(', '),
 };
+import Giant from '../../components/Giant.astro';
 ---
 <Layout title={`${p.title} – ${p.tags[0]}`} description={`${p.description} Fotografiert von Sven Rohr, Fotograf aus dem Aargau.`} image={p.cover.src} schema={[schema]}>
-  <section class="page-head wrap">
+  <section class="page-head">
     <Breadcrumb items={[{ label: 'Portfolio', href: '/portfolio/' }, { label: p.title, href: `/portfolio/${p.slug}/` }]} />
-    <h1 style="margin-top:18px">{p.title}</h1>
+    <Giant as="h1" text={p.title} max={16} />
+    <p class="statement">{p.description}</p>
+    <dl class="meta">
+      <div><dt class="note">(Bereich)</dt><dd>{p.category}</dd></div>
+      <div><dt class="note">(Themen)</dt><dd>{p.tags.join(', ')}</dd></div>
+      <div><dt class="note">(Bilder)</dt><dd>{p.images.length}</dd></div>
+    </dl>
   </section>
-  <section class="wrap">
-    <div class="rounded cover" style="aspect-ratio: 16/8">
-      <Img src={p.cover.src} alt={p.cover.alt} sizes="100vw" loading="eager" />
-    </div>
-  </section>
-  <section class="section wrap">
-    <div class="intro">
-      <div>
-        <span class="bracket">Projekt</span>
-        <div class="pills" style="margin-top: 26px">{p.tags.map((t) => <span class="pill">{t}</span>)}</div>
-      </div>
-      <p class="intro-text" data-words>{p.description}</p>
-    </div>
-  </section>
-  <section class="wrap" style="padding-bottom: clamp(50px, 6vw, 90px)">
-    <div class="gallery" data-gallery>
-      {imgs.map((im) => (
-        <a href={im.full} class:list={[{ small: im.src.width < 1300 }]} style={im.src.width < 1300 ? `max-width:${im.src.width}px` : undefined}><Img src={im.src} alt={im.alt} sizes="(max-width: 800px) 100vw, 50vw" /></a>
-      ))}
-    </div>
-  </section>
-  <Marquee variant="big" items={[`Nächstes Projekt: ${next.title}`]} speed="25s" href={url(`/portfolio/${next.slug}/`)} />
+  <div class="full-img"><Img src={p.cover.src} alt={p.cover.alt} sizes="100vw" loading="eager" fetchpriority="high" /></div>
+  <div class="gallery" data-gallery>
+    {imgs.map((im) => (
+      <a href={im.full} class:list={[{ small: im.src.width < 1300 }]} style={im.src.width < 1300 ? `max-width:${im.src.width}px` : undefined}><Img src={im.src} alt={im.alt} sizes="(max-width: 800px) 100vw, 50vw" /></a>
+    ))}
+  </div>
+  <a class="next" href={url(`/portfolio/${next.slug}/`)}>
+    <span class="note">(Nächstes Projekt)</span>
+    <Giant text={next.title} max={13} />
+  </a>
   <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Bildansicht">
     <button class="lb-close" aria-label="Schliessen">×</button>
     <button class="lb-prev" aria-label="Vorheriges Bild">‹</button>

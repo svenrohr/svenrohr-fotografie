@@ -2,11 +2,9 @@
 import Img from '../components/Img.astro';
 import Layout from '../layouts/Layout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
-import Marquee from '../components/Marquee.astro';
 import { SITE } from '../data/site';
 import { url, PERSON_ID } from '../data/url';
 import about from '../assets/site/about.webp';
-import hero from '../assets/site/hero.webp';
 import kontakt from '../assets/site/kontakt.jpg';
 
 const profile = {
@@ -14,40 +12,29 @@ const profile = {
   '@type': 'ProfilePage',
   mainEntity: PERSON_ID,
 };
+import Giant from '../components/Giant.astro';
 ---
 <Layout title="Über mich – Sven Rohr, Fotograf aus Scherz AG" description="Sven Rohr fotografiert seit 2020 mit Leidenschaft: Menschen, Events, Fahrzeuge und Sport. Fotograf aus Scherz im Kanton Aargau." image={about} schema={[profile]}>
-  <section class="page-head wrap">
+  <section class="page-head">
     <Breadcrumb items={[{ label: 'Über mich', href: '/uber-mich/' }]} />
-    <h1 style="margin-top:18px">Hallo, ich bin Sven</h1>
+    <Giant as="h1" text="Ich bin Sven" class="nowrap" max={15.5} />
+    <p class="statement">Seit {SITE.since} fotografiere ich mit grosser Leidenschaft. Was als Hobby begann, ist zu einer echten Begeisterung geworden.</p>
   </section>
-  <section class="wrap">
-    <div class="two-col">
-      <div class="rounded" style="aspect-ratio: 4/5"><Img src={about} alt="Sven Rohr, Fotograf aus Scherz, mit Kamera in den Bergen" sizes="(max-width: 800px) 100vw, 50vw" loading="eager" /></div>
-      <div class="rounded" style="aspect-ratio: 4/5"><Img src={hero} alt="Sven Rohr fotografiert an einem Event" sizes="(max-width: 800px) 100vw, 50vw" loading="eager" /></div>
-    </div>
-  </section>
-  <section class="section wrap">
-    <div class="intro">
-      <div><span class="bracket">Meine Geschichte</span></div>
-      <p class="intro-text" data-words>Seit {SITE.since} fotografiere ich mit grosser Leidenschaft. Was als Hobby begann, hat sich zu einer echten Begeisterung entwickelt. Mein Ziel ist es, die Fotografie eines Tages zu meinem Beruf zu machen und mit einzigartigen Bildern Menschen zu berühren.</p>
-    </div>
-  </section>
-  <section class="wrap" style="padding-bottom: clamp(70px, 9vw, 130px)">
-    <div class="rows">
-      <div class="row"><h3>Was ich fotografiere</h3><p>Am liebsten fotografiere ich Menschen, Events, Fahrzeuge und Sportanlässe. Mir ist wichtig, echte Momente und Erinnerungen festzuhalten, die auch Jahre später noch Emotionen wecken. Jede Aufnahme erzählt ihre eigene Geschichte – genau das fasziniert mich an der Fotografie.</p></div>
-      <div class="row"><h3>Bisherige Projekte</h3><p>Zu meinen Projekten gehören Rettungsschwimmer-Wettkämpfe, Berufsmessen, Portraitshootings und Eventshootings. Zudem fotografiere ich regelmässig eine Band – an ihren Auftritten und Events.</p></div>
-      <div class="row"><h3>Unterwegs</h3><p>Ich bin oft in der Natur, in den Bergen oder an Events unterwegs. Qualität, Kreativität und eine angenehme Zusammenarbeit mit meinen Kundinnen und Kunden sind mir besonders wichtig.</p></div>
-    </div>
-  </section>
-  <section class="wrap" style="padding-bottom: clamp(70px, 9vw, 130px)">
-    <div class="blue-block">
-      <div>
-        <h2 class="h-lg">Lass uns zusammen­arbeiten</h2>
-        <p>Hast du Interesse an einem Shooting oder planst du ein Projekt? Dann freue ich mich, von dir zu hören.</p>
-        <a class="btn light" href={url('/kontakt/')} style="margin-top: 22px">Zusammenarbeiten</a>
+  <div class="full-img"><Img src={kontakt} alt="Sven Rohr fotografiert Autos an einer Passstrasse" sizes="100vw" loading="eager" /></div>
+  <section class="halves">
+    <div class="halves-img"><Img src={about} alt="Sven Rohr, Fotograf aus Scherz, mit Kamera in den Bergen" sizes="(max-width: 900px) 100vw, 45vw" /></div>
+    <div class="halves-text no-nav">
+      <p class="note">(Mein Ziel)</p>
+      <h2 class="title-s">Bilder,<br /> die<br /> berühren.</h2>
+      <div class="copy">
+        <p>Ich möchte die Fotografie eines Tages zu meinem Beruf machen und Menschen mit einzigartigen Bildern begeistern.</p>
+        <p>Am liebsten fotografiere ich Menschen, Events, Fahrzeuge und Sportanlässe. Mir ist wichtig, echte Momente und Erinnerungen festzuhalten, die auch Jahre später noch Emotionen wecken. Jede Aufnahme erzählt ihre eigene Geschichte, und genau das fasziniert mich an der Fotografie.</p>
       </div>
-      <div class="img"><Img src={kontakt} alt="Sven Rohr fotografiert Autos an einer Passstrasse" sizes="(max-width: 860px) 100vw, 45vw" /></div>
+      <p class="note gap-m">(Bisherige Projekte)</p>
+      <div class="copy"><p>Ich habe Rettungsschwimmer-Wettkämpfe, Berufsmessen und zahlreiche Portrait- und Eventshootings begleitet. Zudem fotografiere ich regelmässig eine Band an ihren Auftritten und Events.</p></div>
+      <p class="note gap-m">(Unterwegs)</p>
+      <div class="copy"><p>Mit meiner Kamera bin ich oft in der Natur, in den Bergen oder an Events. Qualität, Kreativität und eine angenehme Zusammenarbeit sind mir besonders wichtig.</p></div>
+      <a class="btn" href={url('/kontakt/')}>Zusammenarbeiten</a>
     </div>
   </section>
-  <Marquee variant="big" items={['Portfolio ansehen']} speed="25s" href={url('/portfolio/')} />
 </Layout>
