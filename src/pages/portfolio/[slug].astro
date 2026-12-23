@@ -44,10 +44,10 @@ import Giant from '../../components/Giant.astro';
       <div><dt class="note">Bilder</dt><dd>{p.images.length}</dd></div>
     </dl>
   </section>
-  <div class="full-img"><Img src={p.cover.src} alt={p.cover.alt} sizes="100vw" loading="eager" fetchpriority="high" /></div>
+  <div class="full-img"><Img src={p.cover.src} alt={p.cover.alt} sizes="(max-width: 900px) 82vw, 100vw" loading="eager" fetchpriority="high" /></div>
   <div class="gallery" data-gallery>
     {imgs.map((im) => (
-      <a href={im.full} class:list={[{ small: im.src.width < 1300 }]} style={im.src.width < 1300 ? `max-width:${im.src.width}px` : undefined}><Img src={im.src} alt={im.alt} sizes="(max-width: 800px) 100vw, 50vw" /></a>
+      <a href={im.full} class:list={[{ small: im.src.width < 1300 }]} style={im.src.width < 1300 ? `max-width:${im.src.width}px` : undefined}><Img src={im.src} alt={im.alt} sizes="(max-width: 700px) 82vw, 50vw" /></a>
     ))}
   </div>
   <a class="next" href={url(`/portfolio/${next.slug}/`)}>

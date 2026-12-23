@@ -55,7 +55,7 @@ const p = SERVICE_POSTERS[s.slug];
       <ul class="points">{s.points.map((x) => <li>{x}</li>)}</ul>
     </div>
   </section>
-  <div class="full-img"><Img src={img.src} alt={img.alt} sizes="100vw" /></div>
+  <div class="full-img"><Img src={img.src} alt={img.alt} sizes="(max-width: 900px) 82vw, 100vw" /></div>
   <section class="block">
     <div class="block-head">
       <div class="notes"><span class="note">Gut zu wissen</span></div>

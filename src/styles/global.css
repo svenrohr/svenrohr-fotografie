@@ -340,3 +340,5 @@ html { scroll-padding-top: 84px; }
 .lite .faq-grid > div, .lite .site-links li { opacity: 0; transition: transform .7s cubic-bezier(.2,.7,.2,1), opacity .5s; }
 .lite .faq-grid > div { transform: translateY(60px); } .lite .site-links li { transform: translateX(-18vw); }
 .lite .about h2.in b, .lite .about h2.in span, .lite .block .giant.in, .lite .next .giant.in, .lite .work-img.in, .lite .gallery a.in, .lite .faq-grid > div.in, .lite .site-links li.in { opacity: 1; transform: none; }
+.lite .work-item:hover img { opacity: 1; }
+.lite .poster { content-visibility: auto; }

@@ -157,10 +157,22 @@ const ld = [business, person, website, ...schema];
           document.documentElement.classList.add('lite');
           const io = new IntersectionObserver((entries) => entries.forEach((e) => {
             if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
-            e.target.classList.add('in');
             io.unobserve(e.target);
+            const show = () => e.target.classList.add('in');
+            const img = e.target.querySelector('img');
+            // Erst einblenden, wenn das Bild fertig entpackt ist (höchstens 0,7 s warten)
+            if (img) Promise.race([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 700))]).then(show); else show();
           }), { rootMargin: '0px 0px -10% 0px' });
           items.forEach((el) => io.observe(el));
+          // Bilder rund zwei Bildschirme voraus laden und entpacken
+          const pre = new IntersectionObserver((entries) => entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            pre.unobserve(e.target);
+            const img = e.target as HTMLImageElement;
+            img.loading = 'eager';
+            img.decode().catch(() => {});
+          }), { rootMargin: '200% 0px' });
+          document.querySelectorAll('main img[loading="lazy"]').forEach((el) => pre.observe(el));
           if (track) posterLite(track);
         } else {
           const run = () => {
@@ -214,22 +226,27 @@ const ld = [business, person, website, ...schema];
         if (sub) anims.push(poster.animate([{ opacity: 1 }, { opacity: 0, offset: 0.4 }, { opacity: 0 }], { ...opt, pseudoElement: '::after' }));
         if (VT) return;
         anims.forEach((a) => a.pause());
-        let top = 0, way = 1, width = 0, last = -1, tick = false;
+        let top = 0, way = 1, width = 0, cur = -1, last = 0, tick = false;
         const measure = () => {
           width = innerWidth;
           const t = track.getBoundingClientRect();
           top = t.top + scrollY;
           way = Math.max(1, sub ? t.height : t.height - innerHeight);
         };
-        const run = () => {
-          tick = false;
-          const s = Math.min(1, Math.max(0, (scrollY - top) / way));
-          if (s !== last) { last = s; anims.forEach((a) => { a.currentTime = s * 1000; }); }
+        // Weich nachführen: gleicht unregelmässige Scroll-Meldungen aus
+        const run = (now: number) => {
+          const goal = Math.min(1, Math.max(0, (scrollY - top) / way));
+          const dt = Math.min(50, now - last); last = now;
+          const next = cur < 0 || Math.abs(goal - cur) < 0.0005 ? goal : cur + (goal - cur) * (1 - Math.exp(-dt / 55));
+          if (next !== cur) { cur = next; anims.forEach((a) => { a.currentTime = cur * 1000; }); }
+          tick = cur !== goal;
+          if (tick) requestAnimationFrame(run);
         };
-        measure(); run();
-        addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(run); } }, { passive: true });
+        const ask = () => { if (!tick) { tick = true; last = performance.now(); requestAnimationFrame(run); } };
+        measure(); ask();
+        addEventListener('scroll', ask, { passive: true });
         // Die Adressleiste ändert nur die Höhe: dann nicht neu messen, sonst springt es
-        addEventListener('resize', () => { if (innerWidth !== width) { measure(); run(); } });
+        addEventListener('resize', () => { if (innerWidth !== width) { measure(); ask(); } });
       }
     </script>
   </body>
