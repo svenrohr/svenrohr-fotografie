@@ -120,6 +120,7 @@ const ld = [business, person, website, ...schema];
     <link rel="preload" as="font" type="font/woff2" href={mainFont} crossorigin />
     <script is:inline>try { if (localStorage.theme === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
     <link rel="alternate" type="text/plain" title="LLM summary" href={url('/llms.txt')} />
     {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}

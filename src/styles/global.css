@@ -39,7 +39,8 @@ h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
 
 /* Kopfzeile */
 .header { position: absolute; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; height: 92px; padding: 0 var(--pad) 0 64px; }
-.logo img { height: 36px; width: auto; }
+.logo { display: block; color: var(--ink); } .logo-svg { display: block; height: 50px; width: auto; fill: currentColor; } .logo-cube { fill: var(--accent); }
+.foot-logo { display: inline-flex; align-items: center; gap: 12px; } .foot-logo .logo-svg { height: 34px; }
 .nav { position: absolute; left: calc(var(--half) + var(--pad)); display: flex; gap: clamp(20px, 2.8vw, 52px); font-weight: 600; }
 .nav a { border-bottom: 2px solid transparent; line-height: 1.35; }
 .nav a:hover, .nav a[aria-current] { border-color: currentColor; }
@@ -151,7 +152,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
 @media (max-width: 900px) {
   body { font-size: 17px; }
   .header, .header.stuck { position: sticky; inset: 0 auto auto; height: 64px; padding: 0 var(--pad); background: var(--bg); animation: none; }
-  .logo { z-index: 2; } .cta-link { z-index: 2; font-size: 16px; }
+  .logo { z-index: 2; } .logo .logo-svg { height: 42px; } .cta-link { z-index: 2; font-size: 16px; }
   .burger { display: grid; gap: 8px; margin-left: 20px; padding: 10px 0 10px 4px; background: none; border: 0; cursor: pointer; z-index: 2; }
   .burger span { width: 30px; height: 2px; background: var(--ink); transition: transform .25s; }
   .open .burger span:first-child { transform: translateY(5px) rotate(45deg); } .open .burger span:last-child { transform: translateY(-5px) rotate(-45deg); }

@@ -1,5 +1,6 @@
 ---
 import Giant from './Giant.astro';
+import Logo from './Logo.astro';
 import { SITE } from '../data/site';
 import { SERVICE_PAGES } from '../data/servicePages';
 import { url } from '../data/url';
@@ -13,7 +14,7 @@ import { url } from '../data/url';
     <div><p class="note">Social</p><a href={SITE.instagram} target="_blank" rel="me noopener">Instagram</a><a href={SITE.linkedin} target="_blank" rel="me noopener">LinkedIn</a></div>
   </div>
   <div class="foot-bottom">
-    <span>© {new Date().getFullYear()} Sven Rohr Fotografie</span>
+    <span class="foot-logo"><Logo cubeOnly />© {new Date().getFullYear()} Sven Rohr Fotografie</span>
     <span><a href={url('/impressum/')}>Impressum</a><a href={url('/datenschutz/')}>Datenschutz</a></span>
   </div>
 </footer>
