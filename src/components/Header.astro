@@ -31,11 +31,8 @@ const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, 
   b.addEventListener('click', () => set(!h.classList.contains('open')));
   addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
   matchMedia('(min-width: 901px)').addEventListener('change', () => set(false));
-  // Beim Hochscrollen wieder einblenden
-  let last = scrollY;
-  addEventListener('scroll', () => {
-    if (Math.abs(scrollY - last) < 6) return;
-    h.classList.toggle('stuck', scrollY > innerHeight * 0.8 && scrollY < last);
-    last = scrollY;
-  }, { passive: true });
+  // Läuft immer mit; sobald gescrollt wird, bekommt er einen Hintergrund
+  const stick = () => h.classList.toggle('stuck', scrollY > 24);
+  addEventListener('scroll', stick, { passive: true });
+  stick();
 </script>
