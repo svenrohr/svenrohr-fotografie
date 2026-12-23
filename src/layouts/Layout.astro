@@ -22,8 +22,9 @@ interface Props {
   schema?: Record<string, unknown>[];
   noindex?: boolean;
   hideFooter?: boolean;
+  bodyClass?: string;
 }
-const { title, description = SITE.description, image = heroImg, schema = [], noindex = false, hideFooter = false } = Astro.props;
+const { title, description = SITE.description, image = heroImg, schema = [], noindex = false, hideFooter = false, bodyClass } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.name}` : `Fotograf Aargau – Portrait, Event & Sport | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 90 });
@@ -125,7 +126,7 @@ const ld = [business, person, website, ...schema];
     <link rel="alternate" type="text/plain" title="LLM summary" href={url('/llms.txt')} />
     {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   </head>
-  <body>
+  <body class={bodyClass}>
     <a class="skip" href="#main">Zum Inhalt springen</a>
     <Header />
     <main id="main"><slot /></main>

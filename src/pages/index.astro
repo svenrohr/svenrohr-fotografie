@@ -8,36 +8,44 @@ import FaqGrid from '../components/FaqGrid.astro';
 import { SITE, FAQ } from '../data/site';
 import { PROJECTS } from '../data/projects';
 import { url } from '../data/url';
-import hero from '../assets/site/hero.webp';
+import sven from '../assets/site/sven-frei.webp';
+import '@fontsource-variable/montserrat';
 
 const featured = ['schwimmsport', 'car-meet-am-pass', 'portrait-mit-pferd', 'nachts-an-der-tankstelle', 'business-portraits', 'bergseen'].map((s) => PROJECTS.find((p) => p.slug === s)!);
 const places = ['Brugg', 'Lenzburg', 'Baden', 'Aarau', 'Wildegg', 'Schinznach'];
 ---
-<Layout>
-  <section class="halves">
-    <div class="halves-img"><Img src={hero} alt="Fotograf Sven Rohr mit Kamera bei einem Shooting" sizes="(max-width: 900px) 100vw, 45vw" loading="eager" fetchpriority="high" /></div>
-    <div class="halves-text">
-      <h1 class="title-l">Sven<br /> Rohr</h1>
-      <p class="note">(Fotograf aus {SITE.city}, Aargau)</p>
-      <h2 class="statement">Dein Fotograf für deine Momente. Portraits, Events, Sport und Fahrzeuge.</h2>
-      <a class="btn" href={url('/kontakt/')}>Shooting buchen</a>
+<Layout bodyClass="fin">
+  <section class="poster">
+    <h1>
+      <span class="poster-word">Foto<br class="narrow" />graf.</span>
+      <span class="poster-name duo"><b>Sven</b> <span>Rohr</span></span>
+    </h1>
+    <div class="poster-quote">
+      <p class="duo-line"><b>Seit</b> {SITE.since}</p>
+      <p>Echte Momente, die auch Jahre<br /> später noch Emotionen wecken.</p>
+      <p><strong>Portraits, Events, Sport, Fahrzeuge</strong></p>
+    </div>
+    <a class="poster-cta" href={url('/kontakt/')}>Shooting buchen</a>
+    <p class="poster-place duo"><b>{SITE.city}</b> <span>Aargau</span></p>
+    <Img class="poster-me" src={sven} alt="Fotograf Sven Rohr mit Kamera und Rucksack" widths={[500, 750]} sizes="(max-width: 900px) 92vw, 75vh" loading="eager" fetchpriority="high" />
+  </section>
 
-      <p class="note gap-l">(Über mich)</p>
-      <h2 class="title-s">Echte<br /> Momente.<br /> Starke<br /> Bilder.</h2>
+  <section class="about">
+    <h2 class="title-s duo"><b>Echte Momente.</b> <span>Starke Bilder.</span></h2>
+    <div>
       <div class="copy">
         <p>Seit {SITE.since} fotografiere ich mit grosser Leidenschaft. Am liebsten Menschen, Events, Fahrzeuge und Sportanlässe. Mir ist wichtig, echte Momente festzuhalten, die auch Jahre später noch Emotionen wecken.</p>
         <p>Dazu gehören Rettungsschwimmer-Wettkämpfe, Berufsmessen, Portrait- und Eventshootings. Regelmässig begleite ich auch eine Band an ihren Auftritten.</p>
       </div>
       <a class="link" href={url('/uber-mich/')}>Mehr über mich</a>
-
-      <p class="note gap-m">(Fotograf im Aargau und in der ganzen Schweiz)</p>
+      <p class="note gap-s">Fotograf im Aargau und in der ganzen Schweiz</p>
       <ul class="places">{places.map((p) => <li>{p}</li>)}</ul>
     </div>
   </section>
 
   <section class="block soft">
     <div class="block-head">
-      <div class="notes"><span class="note">(Ausgewählte Arbeiten)</span><span class="note">(01)</span></div>
+      <div class="notes"><span class="note">Ausgewählte Arbeiten</span><span class="note">01</span></div>
       <Giant text="Portfolio" />
       <p class="statement">Sport, Portraits, Fahrzeuge und Landschaften: eine Auswahl meiner Projekte.</p>
     </div>
@@ -47,7 +55,7 @@ const places = ['Brugg', 'Lenzburg', 'Baden', 'Aarau', 'Wildegg', 'Schinznach'];
 
   <section class="block">
     <div class="block-head">
-      <div class="notes"><span class="note">(Was ich fotografiere)</span><span class="note">(02)</span></div>
+      <div class="notes"><span class="note">Was ich fotografiere</span><span class="note">02</span></div>
       <Giant text="Leistungen" />
       <p class="statement">Vom Business-Portrait bis zum Konzert, im Aargau und in der ganzen Schweiz.</p>
     </div>
@@ -56,7 +64,7 @@ const places = ['Brugg', 'Lenzburg', 'Baden', 'Aarau', 'Wildegg', 'Schinznach'];
 
   <section class="block">
     <div class="block-head">
-      <div class="notes"><span class="note">(Gut zu wissen)</span><span class="note">(03)</span></div>
+      <div class="notes"><span class="note">Gut zu wissen</span><span class="note">03</span></div>
       <Giant text="Häufige Fragen" />
       <p class="statement">Das Wichtigste, bevor wir zusammen losziehen.</p>
     </div>

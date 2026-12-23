@@ -11,9 +11,9 @@ import { url } from '../data/url';
       <div class="stack-inner">
         <a class="stack-img" href={url(s.href)} tabindex="-1" aria-hidden="true"><Img src={SERVICE_IMAGES[s.slug].src} alt="" sizes="(max-width: 900px) 100vw, 50vw" /></a>
         <div class="stack-text">
-          <h3 class="title-m">{s.path.replace('fotografie', '')}<br />fotografie</h3>
+          <h3 class="title-m"><b>{s.path.replace('fotografie', '')}</b><br />fotografie</h3>
           <p class="statement-s">{s.short}</p>
-          <p class="note">(Dazu gehört)</p>
+          <p class="note"><i class="par">(</i>Dazu gehört<i class="par">)</i></p>
           <ul class="points">{s.points.slice(0, 4).map((p) => <li>{p}</li>)}</ul>
           <a class="link" href={url(s.href)}>Mehr zur {s.title}</a>
         </div>
