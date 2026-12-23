@@ -40,7 +40,7 @@ const raw: Omit<Project, 'cover'>[] = [
     title: 'Schwimmsport',
     category: 'Sport',
     description: 'Kraul, Spritzwasser und Jubel im Ziel: Eine Serie aus dem Hallenbad, die zeigt, wie viel Kraft und Emotion in jedem Rennen steckt, vom Teamfoto bis zum letzten Zug.',
-    images: p(64, 68, 69, 65, 66, 60, 61),
+    images: p(68, 69, 64, 65, 66, 60, 61),
   },
   {
     slug: 'business-portraits',
