@@ -24,7 +24,7 @@ const raw: Omit<Project, 'cover'>[] = [
     title: 'Rettungsschwimmen',
     category: 'Sport',
     description: 'Wettkampftage im Rettungsschwimmen: Startsprünge, Bojen-Transporte und volle Konzentration im Becken. Ich war mittendrin, um Tempo, Teamgeist und die Emotionen der Athletinnen und Athleten festzuhalten.',
-    images: [...p(24, 23, 63, 62, 67, 40, 22)],
+    images: [...p(24, 23, 63, 62, 67, 22)],
   },
   {
     slug: 'nachts-an-der-tankstelle',
