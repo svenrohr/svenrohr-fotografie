@@ -1,9 +1,10 @@
 ---
 import Img from '../components/Img.astro';
 import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import Marquee from '../components/Marquee.astro';
 import { SITE } from '../data/site';
-import { url } from '../data/url';
+import { url, PERSON_ID } from '../data/url';
 import about from '../assets/site/about.webp';
 import hero from '../assets/site/hero.webp';
 import kontakt from '../assets/site/kontakt.jpg';
@@ -11,12 +12,12 @@ import kontakt from '../assets/site/kontakt.jpg';
 const profile = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
-  mainEntity: { '@type': 'Person', name: SITE.person, jobTitle: 'Fotograf', address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: 'CH' } },
+  mainEntity: PERSON_ID,
 };
 ---
 <Layout title="Über mich – Sven Rohr, Fotograf aus Scherz AG" description="Sven Rohr fotografiert seit 2020 mit Leidenschaft: Menschen, Events, Fahrzeuge und Sport. Fotograf aus Scherz im Kanton Aargau." image={about} schema={[profile]}>
   <section class="page-head wrap">
-    <span class="bracket">Über mich</span>
+    <Breadcrumb items={[{ label: 'Über mich', href: '/uber-mich/' }]} />
     <h1 style="margin-top:18px">Hallo, ich bin Sven</h1>
   </section>
   <section class="wrap">
@@ -33,7 +34,7 @@ const profile = {
   </section>
   <section class="wrap" style="padding-bottom: clamp(70px, 9vw, 130px)">
     <div class="rows">
-      <div class="row"><h3>Was ich fotografiere</h3><p>Am liebsten fotografiere ich Menschen, Events, Fahrzeuge und Sportanlässe. Mir ist wichtig, echte Momente und Erinnerungen festzuhalten, die auch Jahre später noch Emotionen wecken.</p></div>
+      <div class="row"><h3>Was ich fotografiere</h3><p>Am liebsten fotografiere ich Menschen, Events, Fahrzeuge und Sportanlässe. Mir ist wichtig, echte Momente und Erinnerungen festzuhalten, die auch Jahre später noch Emotionen wecken. Jede Aufnahme erzählt ihre eigene Geschichte – genau das fasziniert mich an der Fotografie.</p></div>
       <div class="row"><h3>Bisherige Projekte</h3><p>Zu meinen Projekten gehören Hochzeiten, Rettungsschwimmer-Wettkämpfe, Berufsmessen, Portraitshootings und Eventshootings. Zudem fotografiere ich regelmässig eine Band – an ihren Auftritten und Events.</p></div>
       <div class="row"><h3>Unterwegs</h3><p>Ich bin oft in der Natur, in den Bergen oder an Events unterwegs. Qualität, Kreativität und eine angenehme Zusammenarbeit mit meinen Kundinnen und Kunden sind mir besonders wichtig.</p></div>
     </div>

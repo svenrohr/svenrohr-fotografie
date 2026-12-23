@@ -1,24 +1,25 @@
 ---
 import Img from '../../components/Img.astro';
 import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
 import { PROJECTS } from '../../data/projects';
-import { url } from '../../data/url';
+import { url, abs } from '../../data/url';
 
 const gallery = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: 'Portfolio – Sven Rohr Fotografie',
-  hasPart: PROJECTS.map((p) => ({ '@type': 'ImageGallery', name: p.title, description: p.description })),
+  hasPart: PROJECTS.map((p) => ({ '@type': 'ImageGallery', name: p.title, description: p.description, url: abs(`/portfolio/${p.slug}/`) })),
 };
 ---
 <Layout
-  title="Portfolio – Projekte"
+  title="Portfolio – Fotografie aus dem Aargau"
   description="Portfolio von Fotograf Sven Rohr: Sportfotografie, Business-Portraits, Fahrzeugfotografie, Landschaft und Städte – Projekte aus dem Aargau und der ganzen Schweiz."
   image={PROJECTS[0].cover.src}
   schema={[gallery]}
 >
   <section class="page-head wrap">
-    <span class="bracket">Portfolio</span>
+    <Breadcrumb items={[{ label: 'Portfolio', href: '/portfolio/' }]} />
     <h1 style="margin-top:18px">Alle Projekte</h1>
     <p>Sport, Portraits, Fahrzeuge, Landschaften und Städte – eine Auswahl meiner Arbeiten seit 2020.</p>
   </section>

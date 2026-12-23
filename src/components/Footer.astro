@@ -1,6 +1,7 @@
 ---
 import Img from './Img.astro';
 import { SITE } from '../data/site';
+import { SERVICE_PAGES } from '../data/servicePages';
 import { url } from '../data/url';
 import logo from '../assets/site/logo.png';
 ---
@@ -16,6 +17,7 @@ import logo from '../assets/site/logo.png';
         </div>
       </div>
       <div><h4>Seiten</h4><a href={url('/portfolio/')}>Portfolio</a><a href={url('/uber-mich/')}>Über mich</a><a href={url('/leistungen/')}>Leistungen</a><a href={url('/faq/')}>FAQ</a></div>
+      <div><h4>Leistungen</h4>{SERVICE_PAGES.map((s) => <a href={url(s.href)}>{s.title}</a>)}</div>
       <div><h4>Kontakt</h4><a href={`mailto:${SITE.email}`}>{SITE.email}</a><p>{SITE.street}<br />{SITE.zip} {SITE.city}</p><a href={url('/kontakt/')}>Shooting buchen →</a></div>
       <div><h4>Rechtliches</h4><a href={url('/impressum/')}>Impressum</a><a href={url('/datenschutz/')}>Datenschutz</a></div>
     </div>

@@ -1,18 +1,20 @@
 ---
 import Img from '../components/Img.astro';
 import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import { SITE, SERVICES } from '../data/site';
+import { BUSINESS_ID } from '../data/url';
 import kontakt from '../assets/site/kontakt.jpg';
 const contact = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
   name: 'Kontakt – Sven Rohr Fotografie',
-  mainEntity: { '@type': 'ProfessionalService', name: SITE.name, email: SITE.email },
+  mainEntity: BUSINESS_ID,
 };
 ---
 <Layout title="Kontakt – Fotoshooting buchen" description="Fotoshooting im Aargau buchen: Kontaktiere Fotograf Sven Rohr aus Scherz für Portrait, Hochzeit, Event, Sport oder Fahrzeugfotografie." image={kontakt} schema={[contact]}>
   <section class="page-head wrap">
-    <span class="bracket">Kontakt</span>
+    <Breadcrumb items={[{ label: 'Kontakt', href: '/kontakt/' }]} />
     <h1 style="margin-top:18px">Let's shoot</h1>
     <p>Erzähl mir von deiner Idee, deinem Anlass oder Projekt. Ich melde mich in der Regel innert 48 Stunden.</p>
   </section>

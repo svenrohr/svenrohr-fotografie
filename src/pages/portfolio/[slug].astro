@@ -4,7 +4,8 @@ import Img from '../../components/Img.astro';
 import Layout from '../../layouts/Layout.astro';
 import Marquee from '../../components/Marquee.astro';
 import { PROJECTS } from '../../data/projects';
-import { url } from '../../data/url';
+import { url, abs, absAsset, PERSON_ID } from '../../data/url';
+import Breadcrumb from '../../components/Breadcrumb.astro';
 
 export function getStaticPaths() {
   return PROJECTS.map((p, i) => ({ params: { slug: p.slug }, props: { project: p, next: PROJECTS[(i + 1) % PROJECTS.length] } }));
@@ -17,13 +18,24 @@ const schema = {
   name: `${p.title} – Sven Rohr Fotografie`,
   description: p.description,
   genre: p.category,
-  author: { '@type': 'Person', name: 'Sven Rohr' },
+  url: abs(`/portfolio/${p.slug}/`),
+  author: PERSON_ID,
+  image: imgs.map((im) => ({
+    '@type': 'ImageObject',
+    contentUrl: absAsset(im.full),
+    name: im.alt,
+    creator: { '@type': 'Person', name: 'Sven Rohr' },
+    creditText: 'Sven Rohr Fotografie',
+    copyrightNotice: '© Sven Rohr',
+    license: abs('/impressum/'),
+    acquireLicensePage: abs('/kontakt/'),
+  })),
   keywords: p.tags.join(', '),
 };
 ---
-<Layout title={`${p.title} – ${p.category}`} description={`${p.description} Fotografiert von Sven Rohr, Fotograf aus dem Aargau.`} image={p.cover.src} schema={[schema]}>
+<Layout title={`${p.title} – ${p.tags[0]}`} description={`${p.description} Fotografiert von Sven Rohr, Fotograf aus dem Aargau.`} image={p.cover.src} schema={[schema]}>
   <section class="page-head wrap">
-    <a class="bracket" href={url('/portfolio/')}>← Alle Projekte</a>
+    <Breadcrumb items={[{ label: 'Portfolio', href: '/portfolio/' }, { label: p.title, href: `/portfolio/${p.slug}/` }]} />
     <h1 style="margin-top:18px">{p.title}</h1>
   </section>
   <section class="wrap">

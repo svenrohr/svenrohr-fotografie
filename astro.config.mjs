@@ -2,12 +2,17 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// GitHub Pages: https://svenrohr.github.io/svenrohr-fotografie/
-// Sobald die eigene Domain (svenrohr-fotografie.ch) auf GitHub Pages zeigt:
-//   site: 'https://www.svenrohr-fotografie.ch', base: '/'  und public/CNAME anlegen.
+// Domain-Umzug: auf `true` stellen, sobald www.svenrohr-fotografie.ch auf GitHub Pages zeigt.
+// Anleitung: README.md
+const OWN_DOMAIN = false;
+
+const base = OWN_DOMAIN ? '/' : '/svenrohr-fotografie';
+
 export default defineConfig({
-  site: 'https://svenrohr.github.io',
-  base: '/svenrohr-fotografie',
+  site: OWN_DOMAIN ? 'https://www.svenrohr-fotografie.ch' : 'https://svenrohr.github.io',
+  base,
   trailingSlash: 'always',
-  integrations: [sitemap({ filter: (p) => !/(impressum|datenschutz|404)/.test(p) })],
+  // Alte Squarespace-Adresse (Kopie der Startseite)
+  redirects: { '/sereno-sofia-parazi-photography': OWN_DOMAIN ? '/' : `${base}/` },
+  integrations: [sitemap({ filter: (p) => !/(impressum|datenschutz|404|sereno)/.test(p) })],
 });

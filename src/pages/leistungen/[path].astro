@@ -1,0 +1,75 @@
+---
+import Img from '../../components/Img.astro';
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { SITE } from '../../data/site';
+import { SERVICE_PAGES } from '../../data/servicePages';
+import { SERVICE_IMAGES } from '../../data/serviceImages';
+import { PROJECTS } from '../../data/projects';
+import { url, abs, absAsset, BUSINESS_ID } from '../../data/url';
+
+export function getStaticPaths() {
+  return SERVICE_PAGES.map((s) => ({ params: { path: s.path }, props: { s } }));
+}
+const { s } = Astro.props;
+const img = SERVICE_IMAGES[s.slug];
+const projects = s.projects.map((slug) => PROJECTS.find((p) => p.slug === slug)!);
+const others = SERVICE_PAGES.filter((o) => o.slug !== s.slug);
+const service = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${abs(s.href)}#service`,
+  name: `${s.title} im Aargau`,
+  serviceType: s.title,
+  description: s.intro,
+  url: abs(s.href),
+  image: absAsset(img.src.src),
+  provider: BUSINESS_ID,
+  areaServed: SITE.areas.map((name) => ({ '@type': 'Place', name })),
+};
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Layout title={s.metaTitle} description={s.description} image={img.src} schema={[service, faq]}>
+  <section class="page-head wrap">
+    <Breadcrumb items={[{ label: 'Leistungen', href: '/leistungen/' }, { label: s.title, href: s.href }]} />
+    <h1 class="h1-long">{s.role} im Aargau</h1>
+    <p>{s.intro}</p>
+  </section>
+  <section class="wrap">
+    <div class="split">
+      <div class="img"><Img src={img.src} alt={img.alt} sizes="(max-width: 860px) 100vw, 50vw" loading="eager" fetchpriority="high" /></div>
+      <div>
+        <h2 class="h-md" style="margin-bottom: 20px">{s.title}</h2>
+        <p>{s.text}</p>
+        <ul class="ticks">{s.points.map((p) => <li>{p}</li>)}</ul>
+        <a class="btn" href={url('/kontakt/')} style="margin-top: 14px">Shooting anfragen</a>
+      </div>
+    </div>
+  </section>
+  <section class="section wrap">
+    <h2 class="h-lg" style="margin-bottom: 40px">Einblicke aus dem Portfolio</h2>
+    <div class="projects">
+      {projects.map((p) => (
+        <a class="card" href={url(`/portfolio/${p.slug}/`)}>
+          <div class="card-img"><Img src={p.cover.src} alt={p.cover.alt} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" /></div>
+          <h3>{p.title}</h3>
+          <p>{p.category}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="wrap" style="padding-bottom: clamp(70px, 9vw, 130px)">
+    <h2 class="h-lg" style="margin-bottom: 30px">Häufige Fragen</h2>
+    <div style="border-top: 1px solid var(--line)">
+      {s.faq.map((f) => <details class="faq" open><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </section>
+  <section class="wrap">
+    <h2 class="h-md" style="margin-bottom: 24px">Weitere Leistungen</h2>
+    <div class="pills">{others.map((o) => <a class="pill" href={url(o.href)}>{o.title}</a>)}</div>
+  </section>
+</Layout>

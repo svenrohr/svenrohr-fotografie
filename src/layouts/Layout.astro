@@ -5,8 +5,11 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE, SERVICES } from '../data/site';
-import { url } from '../data/url';
+import { SITE } from '../data/site';
+import { SERVICE_PAGES } from '../data/servicePages';
+import { url, abs, absAsset, BUSINESS_ID, PERSON_ID } from '../data/url';
+import logoImg from '../assets/site/logo.png';
+import antonFont from '@fontsource/anton/files/anton-latin-400-normal.woff2?url';
 import heroImg from '../assets/site/hero.webp';
 import aboutImg from '../assets/site/about.webp';
 
@@ -19,10 +22,11 @@ interface Props {
   hideFooter?: boolean;
 }
 const { title, description = SITE.description, image = heroImg, schema = [], noindex = false, hideFooter = false } = Astro.props;
-const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} – Fotograf im Aargau | Portrait, Hochzeit, Event`;
+const fullTitle = title ? `${title} | ${SITE.name}` : `Fotograf Aargau – Portrait, Hochzeit & Event | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 90 });
 const ogUrl = new URL(og.src, Astro.site).href;
+const businessImg = await getImage({ src: heroImg, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 90 });
 const portrait = await getImage({ src: aboutImg, width: 800, format: 'jpg' });
 const home = new URL(url('/'), Astro.site).href;
 
@@ -34,10 +38,9 @@ const business = {
   alternateName: ['Sven Rohr Photography', 'svenrohr_photography'],
   description: SITE.description,
   url: home,
-  image: ogUrl,
-  logo: ogUrl,
+  image: absAsset(businessImg.src),
+  logo: absAsset(logoImg.src),
   email: SITE.email,
-  priceRange: '$$',
   address: {
     '@type': 'PostalAddress',
     streetAddress: SITE.street,
@@ -48,15 +51,15 @@ const business = {
   },
   geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng },
   areaServed: SITE.areas.map((name) => ({ '@type': 'Place', name })),
-  founder: { '@id': `${home}#person` },
-  sameAs: [SITE.instagram, SITE.linkedin, 'https://www.svenrohr-fotografie.ch/'],
+  founder: PERSON_ID,
+  sameAs: [...new Set([SITE.instagram, SITE.linkedin, 'https://www.svenrohr-fotografie.ch/'])].filter((l) => l !== home),
   knowsAbout: ['Fotografie', 'Portraitfotografie', 'Hochzeitsfotografie', 'Eventfotografie', 'Sportfotografie', 'Konzertfotografie', 'Fahrzeugfotografie'],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Fotografie-Leistungen',
-    itemListElement: SERVICES.map((s) => ({
+    itemListElement: SERVICE_PAGES.map((s) => ({
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: s.title, description: s.text, areaServed: 'Kanton Aargau, Schweiz' },
+      itemOffered: { '@type': 'Service', '@id': `${abs(s.href)}#service`, name: s.title, description: s.intro, url: abs(s.href) },
     })),
   },
 };
@@ -69,7 +72,7 @@ const person = {
   image: new URL(portrait.src, Astro.site).href,
   email: SITE.email,
   address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: SITE.country },
-  worksFor: { '@id': `${home}#business` },
+  worksFor: BUSINESS_ID,
   sameAs: [SITE.instagram, SITE.linkedin],
 };
 const website = {
@@ -79,7 +82,7 @@ const website = {
   name: SITE.name,
   url: home,
   inLanguage: 'de-CH',
-  publisher: { '@id': `${home}#business` },
+  publisher: BUSINESS_ID,
 };
 const ld = [business, person, website, ...schema];
 ---
@@ -113,6 +116,8 @@ const ld = [business, person, website, ...schema];
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogUrl} />
 
+    <link rel="preload" as="font" type="font/woff2" href={antonFont} crossorigin />
+    <script is:inline>document.documentElement.classList.add('js')</script>
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
     <link rel="alternate" type="text/plain" title="LLM summary" href={url('/llms.txt')} />

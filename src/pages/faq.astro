@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import { FAQ } from '../data/site';
 import { url } from '../data/url';
 const faqSchema = {
@@ -10,7 +11,7 @@ const faqSchema = {
 ---
 <Layout title="FAQ – Häufige Fragen zum Fotoshooting" description="Antworten auf häufige Fragen: Wo fotografiert Sven Rohr, welche Shootings gibt es, wie buche ich, was kostet ein Fotoshooting im Aargau?" schema={[faqSchema]}>
   <section class="page-head wrap">
-    <span class="bracket">FAQ</span>
+    <Breadcrumb items={[{ label: 'FAQ', href: '/faq/' }]} />
     <h1 style="margin-top:18px">Häufige Fragen</h1>
   </section>
   <section class="wrap" style="padding-bottom: clamp(70px, 9vw, 130px)">

@@ -2,7 +2,8 @@
 import Img from '../components/Img.astro';
 import Layout from '../layouts/Layout.astro';
 import Marquee from '../components/Marquee.astro';
-import { SITE, SERVICES } from '../data/site';
+import { SITE, FAQ } from '../data/site';
+import { SERVICE_PAGES } from '../data/servicePages';
 import { PROJECTS } from '../data/projects';
 import { PORTFOLIO } from '../data/portfolio';
 import { url } from '../data/url';
@@ -16,8 +17,8 @@ const ctaImg = PORTFOLIO[11].src;
   <section class="hero wrap">
     <h1 class="fit">Sven Rohr</h1>
     <div class="hero-grid">
-      <div class="hero-img reveal"><Img src={hero} alt="Fotograf Sven Rohr mit Kamera bei einem Shooting" sizes="(max-width: 860px) 100vw, 50vw" loading="eager" fetchpriority="high" /></div>
-      <div class="hero-copy reveal">
+      <div class="hero-img"><Img src={hero} alt="Fotograf Sven Rohr mit Kamera bei einem Shooting" sizes="(max-width: 860px) 100vw, 50vw" loading="eager" fetchpriority="high" /></div>
+      <div class="hero-copy">
         <span class="label">Fotograf · {SITE.city}, Aargau</span>
         <h2 style="margin-top:18px">Dein Fotograf für deine Momente</h2>
         <p class="lead">Portraits, Hochzeiten, Events, Sport und Fahrzeuge – ehrlich, emotional und mit Liebe zum Detail. Im Aargau und in der ganzen Schweiz.</p>
@@ -58,8 +59,8 @@ const ctaImg = PORTFOLIO[11].src;
       <a class="btn ghost" href={url('/leistungen/')}>Alle Leistungen</a>
     </div>
     <div class="svc-list">
-      {SERVICES.map((s, i) => (
-        <a class="svc-row" href={url(`/leistungen/#${s.slug}`)}>
+      {SERVICE_PAGES.map((s, i) => (
+        <a class="svc-row" href={url(s.href)}>
           <span class="n">0{i + 1}</span>
           <h3>{s.title}</h3>
           <p>{s.short}</p>
@@ -80,6 +81,16 @@ const ctaImg = PORTFOLIO[11].src;
         <a class="btn ghost" href={url('/uber-mich/')} style="margin-top:14px">Mehr über mich</a>
       </div>
     </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom: clamp(80px, 10vw, 150px)">
+    <span class="label">Region</span>
+    <h2 class="h-lg" style="margin:16px 0 26px">Fotograf im Aargau</h2>
+    <p class="lead" style="max-width: 44em">Sven Rohr Fotografie ist in {SITE.city} bei Brugg zu Hause, mitten im Kanton Aargau. Von hier aus fotografiere ich in Brugg, Lenzburg, Baden, Aarau, Wildegg und Schinznach. Für Hochzeiten, Events und Projekte bin ich in der ganzen Schweiz unterwegs.</p>
+    <div style="border-top: 1px solid var(--line); margin-top: 40px">
+      {FAQ.slice(0, 4).map((f) => <details class="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+    <a class="btn ghost" href={url('/faq/')} style="margin-top: 34px">Alle Fragen</a>
   </section>
 
   <section class="wrap">
