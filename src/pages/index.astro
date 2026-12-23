@@ -2,7 +2,7 @@
 import Img from '../components/Img.astro';
 import Layout from '../layouts/Layout.astro';
 import Giant from '../components/Giant.astro';
-import ProjectGrid from '../components/ProjectGrid.astro';
+import CardDeck from '../components/CardDeck.astro';
 import ServiceStack from '../components/ServiceStack.astro';
 import FaqGrid from '../components/FaqGrid.astro';
 import { SITE, FAQ } from '../data/site';
@@ -52,7 +52,7 @@ const places = ['Brugg', 'Lenzburg', 'Baden', 'Aarau', 'Wildegg', 'Schinznach'];
       <Giant text="Portfolio" />
       <p class="statement">Sport, Portraits, Fahrzeuge und Landschaften: eine Auswahl meiner Projekte.</p>
     </div>
-    <ProjectGrid projects={featured} />
+    <CardDeck projects={featured} />
     <p class="center"><a class="btn" href={url('/portfolio/')}>Alle {PROJECTS.length} Projekte</a></p>
   </section>
 

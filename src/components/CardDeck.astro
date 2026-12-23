@@ -1,0 +1,61 @@
+---
+// Projekte als Kartenstapel: beim Scrollen klappt die vorderste Karte nach unten weg, die nächste rückt nach.
+// Ohne JavaScript oder bei reduzierter Bewegung stehen die Karten einfach untereinander.
+import Img from './Img.astro';
+import { url } from '../data/url';
+import type { Project } from '../data/projects';
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
+---
+<div class="deck" data-deck style={`--n:${projects.length}`}>
+  <div class="deck-stage">
+    {projects.map((p) => (
+      <a class="deck-card" href={url(`/portfolio/${p.slug}/`)}>
+        <Img src={p.cover.src} alt={p.cover.alt} sizes="(max-width: 900px) 92vw, 70vw" />
+        <span class="deck-text"><h3>{p.title}</h3><span>{p.category}</span></span>
+      </a>
+    ))}
+  </div>
+</div>
+<script>
+  const deck = document.querySelector<HTMLElement>('[data-deck]');
+  if (deck && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const cards = [...deck.querySelectorAll<HTMLElement>('.deck-card')];
+    const stage = deck.querySelector<HTMLElement>('.deck-stage')!;
+    const last = cards.length - 1;
+    const clamp = (n: number) => Math.min(1, Math.max(0, n));
+    const way = () => deck.offsetHeight - stage.offsetHeight;
+    deck.classList.add('on');
+    const run = () => {
+      const raw = clamp((parseFloat(getComputedStyle(stage).top) - deck.getBoundingClientRect().top) / Math.max(1, way())) * last;
+      // Jede Karte bleibt kurz vorne stehen, dann folgt der Wechsel
+      const f = clamp((raw % 1 - 0.18) / 0.64);
+      const pos = Math.floor(raw) + f * f * (3 - 2 * f);
+      cards.forEach((c, i) => {
+        // Im Kreis: oben und unten schauen immer Karten hervor
+        const n = cards.length;
+        const d = ((i - pos + n * 1.5) % n) - n / 2;
+        const t = clamp(-d);
+        const depth = d >= 0 ? d : t + Math.max(0, -d - 1);
+        const y = d >= 0 ? -d * 15 : Math.sin(Math.PI * t) * 62 + depth * 15;
+        const back = d < 0 ? (t > 0.5 ? depth : 0) : d;
+        c.style.transform = `perspective(1500px) translateY(${y.toFixed(2)}%) scale(${(1 - depth * 0.06).toFixed(4)}) rotateX(${(-180 * t).toFixed(2)}deg)`;
+        c.style.zIndex = String(d < 0 && t <= 0.5 ? 200 : Math.round(100 - back * 10 - (d < 0 ? 5 : 0)));
+        c.style.opacity = clamp(Math.min(3, n / 2) - depth).toFixed(3);
+        c.style.setProperty('--shade', Math.min(0.55, back * 0.24).toFixed(3));
+        c.style.pointerEvents = d > -0.5 && d < 2.2 ? '' : 'none';
+      });
+    };
+    let tick = false;
+    const ask = () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; run(); }); } };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    // Mit der Tabulator-Taste kommt die passende Karte nach vorne
+    cards.forEach((c, i) => c.addEventListener('focus', () => {
+      if (!c.matches(':focus-visible')) return;
+      const top = deck.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(stage).top);
+      scrollTo({ top: top + (way() * i) / last, behavior: 'instant' });
+    }));
+    run();
+  }
+</script>
