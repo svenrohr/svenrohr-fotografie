@@ -231,3 +231,31 @@ h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
   .poster-name, .poster-place { top: auto; bottom: 22px; min-width: 0; }
   .poster .duo { font-size: 23px; }
 }
+
+/* Startseite: Scroll-Effekte (Variablen kommen aus index.astro, ohne JavaScript bleibt alles normal sichtbar) */
+.poster-word .w1, .poster-word .w2 { display: inline-block; }
+.poster-sun { display: none; }
+.fx .poster-track { --s: 0; height: 210vh; height: 210svh; }
+.fx .poster { position: sticky; top: 0; }
+.fx .poster-word .w1 { transform: translateX(calc(var(--s) * -42vw)); }
+.fx .poster-word .w2 { transform: translateX(calc(var(--s) * 42vw)); }
+.fx .poster-me { transform-origin: 50% 22%; scale: calc(1 + var(--s) * .38); will-change: scale; }
+.fx .poster-sun { display: block; position: absolute; left: 50%; top: 58%; width: 250vmax; height: 250vmax; margin: -125vmax 0 0 -125vmax; border-radius: 50%; background: var(--accent); --p: max(0, var(--s) - .08); transform: scale(min(1, var(--p) * var(--p) * 1.3)); }
+.poster-click { display: none; }
+.fx .poster-click { --k: clamp(0, (var(--s) - .5) * 2.4, 1); display: block; position: absolute; left: 0; right: 0; top: 13%; text-align: center; font: 800 22vw/.8 var(--display); letter-spacing: -.04em; color: #fff; opacity: var(--k); translate: 0 calc((1 - var(--k)) * 45vh); }
+.fin .about, .fin .block { overflow-x: clip; }
+.fx .poster-quote, .fx .poster-place { opacity: calc(1 - var(--s) * 3.5); translate: calc(var(--s) * -30vw) 0; }
+.fx .poster-name, .fx .poster-cta { opacity: calc(1 - var(--s) * 3.5); translate: calc(var(--s) * 30vw) 0; }
+.fx .about { z-index: 2; }
+.fx .about h2 b { translate: calc((1 - var(--v, 1)) * -45vw) 0; }
+.fx .about h2 span { translate: calc((1 - var(--v, 1)) * 45vw) 0; }
+.fx .block .giant { translate: calc((1 - var(--v, 1)) * 38vw) 0; }
+.fx .work-img { clip-path: inset(calc((1 - var(--v, 1)) * 22%) calc((1 - var(--v, 1)) * 16%)); }
+.fx .work-img img { scale: calc(1.3 - var(--v, 1) * .3); }
+.fx .faq-grid > div { opacity: var(--v, 1); translate: 0 calc((1 - var(--v, 1)) * 90px); }
+@media (max-width: 900px) {
+  .fx .poster-track { height: 180svh; }
+  .fx .poster { top: 64px; }
+  .fx .poster-word .w1 { transform: translateX(calc(var(--s) * -90vw)); } .fx .poster-word .w2 { transform: translateX(calc(var(--s) * 90vw)); }
+  .fx .poster-click { top: 60px; font-size: 29vw; }
+}
