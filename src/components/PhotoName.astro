@@ -1,0 +1,36 @@
+---
+// Der Name als Fenster: jeder Buchstabe zeigt ein eigenes Foto und wechselt wie beim Auslösen.
+import { getImage } from 'astro:assets';
+import { PORTFOLIO } from '../data/portfolio';
+const picks = [11, 7, 67, 20, 25, 36, 65, 46, 6, 17];
+const pool = await Promise.all(picks.map(async (n) => (await getImage({ src: PORTFOLIO[n - 1].src, width: 480, height: 840, fit: 'cover', format: 'webp', quality: 82 })).src));
+const words = ['Sven', 'Rohr'];
+let i = 0;
+const letters = words.map((w) => [...w].map((c) => ({ c, img: pool[i++] })));
+---
+<h1 class="fit photo-name" data-pool={JSON.stringify(pool)} aria-label="Sven Rohr">{letters.map((w, k) => <Fragment>{k > 0 && ' '}{w.map((l) => <span class="pl" style={`background-image:url(${l.img})`}>{l.c}</span>)}</Fragment>)}</h1>
+<script>
+  const h = document.querySelector<HTMLElement>('.photo-name');
+  if (h) {
+    const pool: string[] = JSON.parse(h.dataset.pool!);
+    const letters = [...h.querySelectorAll<HTMLElement>('.pl')];
+    const shown = letters.map((_, i) => i);
+    const swap = (i: number) => {
+      const free = pool.map((_, k) => k).filter((k) => !shown.includes(k));
+      shown[i] = free[Math.floor(Math.random() * free.length)];
+      letters[i].style.backgroundImage = `url(${pool[shown[i]]})`;
+    };
+    letters.forEach((l, i) => l.addEventListener('pointerenter', () => swap(i)));
+    addEventListener('load', () => {
+      pool.forEach((src) => { new Image().src = src; });
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let last = -1;
+      setInterval(() => {
+        if (document.hidden || h.getBoundingClientRect().bottom < 0) return;
+        let i = last;
+        while (i === last) i = Math.floor(Math.random() * letters.length);
+        swap((last = i));
+      }, 1600);
+    });
+  }
+</script>

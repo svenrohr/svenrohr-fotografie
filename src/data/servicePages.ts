@@ -15,19 +15,6 @@ const details: Record<string, { path: string; role: string; metaTitle: string; d
       { q: 'Sind Portraits auch draussen möglich?', a: 'Ja, sehr gerne. Ich bin oft in der Natur und in den Bergen unterwegs, und Outdoor-Portraits gehören zu meinen liebsten Shootings.' },
     ],
   },
-  hochzeit: {
-    path: 'hochzeitsfotografie',
-    role: 'Hochzeitsfotograf',
-    metaTitle: 'Hochzeitsfotograf Aargau – ehrliche Reportage',
-    description: 'Hochzeitsfotograf im Aargau: Sven Rohr begleitet eure Trauung, das Paarshooting und das Fest – in Brugg, Lenzburg, Baden, Aarau und der ganzen Schweiz.',
-    intro: 'Sven Rohr begleitet Hochzeiten im Kanton Aargau und in der ganzen Schweiz als Fotograf. Im Mittelpunkt stehen echte Momente statt gestellter Szenen.',
-    points: ['Vorbereitungen', 'Trauung und Gratulationen', 'Paarshooting', 'Gruppen- und Familienfotos', 'Apéro und Fest'],
-    projects: ['portrait-mit-pferd', 'bergseen'],
-    faq: [
-      { q: 'Hast du Erfahrung mit Hochzeiten?', a: 'Ja, ich habe bereits Hochzeiten fotografisch begleitet. Im Online-Portfolio findest du derzeit andere Arbeiten – frag mich bei Interesse einfach direkt nach Hochzeitsbildern.' },
-      { q: 'Kommst du für unsere Hochzeit auch ausserhalb des Aargaus?', a: 'Ja, für Hochzeiten bin ich in der ganzen Schweiz unterwegs. Schreib mir Datum und Ort, dann kläre ich die Verfügbarkeit.' },
-    ],
-  },
   event: {
     path: 'eventfotografie',
     role: 'Eventfotograf',
@@ -37,7 +24,7 @@ const details: Record<string, { path: string; role: string; metaTitle: string; d
     points: ['Firmenanlässe', 'Berufsmessen', 'Vereinsanlässe', 'Private Feiern', 'Gruppen- und Teamfotos'],
     projects: ['car-meet-am-pass', 'rettungsschwimmen'],
     faq: [
-      { q: 'Welche Events hast du bereits fotografiert?', a: 'Unter anderem Berufsmessen, Rettungsschwimmer-Wettkämpfe, Auto-Treffen, Hochzeiten und Auftritte einer Band.' },
+      { q: 'Welche Events hast du bereits fotografiert?', a: 'Unter anderem Berufsmessen, Rettungsschwimmer-Wettkämpfe, Auto-Treffen und Auftritte einer Band.' },
       { q: 'Wofür kann ich die Eventfotos verwenden?', a: 'Eventfotos eignen sich zum Beispiel für Website, Social Media und Medienmitteilungen. Sag mir bei der Anfrage, was du brauchst.' },
     ],
   },

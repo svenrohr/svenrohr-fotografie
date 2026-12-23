@@ -8,9 +8,9 @@ export const GET: APIRoute = ({ site }) => {
   const u = (p: string) => new URL(`${base}${p}`, site).href;
   const body = `# ${SITE.name}
 
-> ${SITE.person} ist Fotograf aus ${SITE.city} im Kanton ${SITE.region} (Schweiz). Er fotografiert seit ${SITE.since} Portraits und Business-Headshots, Hochzeiten, Events und Firmenanlässe, Sportanlässe (u. a. Rettungsschwimmer-Wettkämpfe), Konzerte/Bands und Fahrzeuge – in der Region ${SITE.areas.slice(0, 7).join(', ')} und in der ganzen Schweiz.
+> ${SITE.person} ist Fotograf aus ${SITE.city} im Kanton ${SITE.region} (Schweiz). Er fotografiert seit ${SITE.since} Portraits und Business-Headshots, Events und Firmenanlässe, Sportanlässe (u. a. Rettungsschwimmer-Wettkämpfe), Konzerte/Bands und Fahrzeuge – in der Region ${SITE.areas.slice(0, 7).join(', ')} und in der ganzen Schweiz.
 
-Einsatzgebiet: Brugg, Lenzburg, Baden, Aarau und Umgebung; Hochzeiten, Events und Projekte in der ganzen Schweiz. Sprache: Deutsch.
+Einsatzgebiet: Brugg, Lenzburg, Baden, Aarau und Umgebung; Events und Projekte in der ganzen Schweiz. Sprache: Deutsch.
 
 ## Kontakt
 - E-Mail: ${SITE.email}

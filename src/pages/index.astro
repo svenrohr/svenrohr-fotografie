@@ -2,6 +2,9 @@
 import Img from '../components/Img.astro';
 import Layout from '../layouts/Layout.astro';
 import Marquee from '../components/Marquee.astro';
+import PhotoName from '../components/PhotoName.astro';
+import FilmStrip from '../components/FilmStrip.astro';
+import { SERVICE_IMAGES } from '../data/serviceImages';
 import { SITE, FAQ } from '../data/site';
 import { SERVICE_PAGES } from '../data/servicePages';
 import { PROJECTS } from '../data/projects';
@@ -10,18 +13,17 @@ import { url } from '../data/url';
 import hero from '../assets/site/hero.webp';
 import about from '../assets/site/about.webp';
 
-const featured = ['car-meet-am-pass', 'rettungsschwimmen', 'business-portraits', 'portrait-mit-pferd', 'nachts-an-der-tankstelle', 'bergseen'].map((s) => PROJECTS.find((p) => p.slug === s)!);
 const ctaImg = PORTFOLIO[11].src;
 ---
 <Layout>
   <section class="hero wrap">
-    <h1 class="fit">Sven Rohr</h1>
+    <PhotoName />
     <div class="hero-grid">
       <div class="hero-img"><Img src={hero} alt="Fotograf Sven Rohr mit Kamera bei einem Shooting" sizes="(max-width: 860px) 100vw, 50vw" loading="eager" fetchpriority="high" /></div>
       <div class="hero-copy">
         <span class="label">Fotograf · {SITE.city}, Aargau</span>
         <h2 style="margin-top:18px">Dein Fotograf für deine Momente</h2>
-        <p class="lead">Portraits, Hochzeiten, Events, Sport und Fahrzeuge – ehrlich, emotional und mit Liebe zum Detail. Im Aargau und in der ganzen Schweiz.</p>
+        <p class="lead">Portraits, Events, Sport und Fahrzeuge – ehrlich, emotional und mit Liebe zum Detail. Im Aargau und in der ganzen Schweiz.</p>
         <div class="hero-actions">
           <a class="btn" href={url('/kontakt/')}>Shooting buchen</a>
           <a class="btn ghost" href={url('/portfolio/')}>Portfolio ansehen</a>
@@ -36,35 +38,29 @@ const ctaImg = PORTFOLIO[11].src;
   </section>
 
   <div style="margin-top: clamp(70px, 9vw, 130px)">
-    <Marquee variant="small" items={['Portraitfotografie', 'Hochzeitsfotografie', 'Eventfotografie', 'Sportfotografie', 'Konzertfotografie', 'Fahrzeugfotografie']} />
+    <Marquee variant="small" items={['Portraitfotografie', 'Eventfotografie', 'Sportfotografie', 'Konzertfotografie', 'Fahrzeugfotografie']} />
   </div>
 
-  <section class="section wrap">
-    <div class="big-head"><h2 class="fit">Portfolio</h2></div>
-    <div class="projects">
-      {featured.map((p) => (
-        <a class="card reveal" href={url(`/portfolio/${p.slug}/`)}>
-          <div class="card-img"><Img src={p.cover.src} alt={p.cover.alt} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw" /></div>
-          <h3>{p.title}</h3>
-          <p>{p.category}</p>
-        </a>
-      ))}
+  <section class="film-section">
+    <div class="wrap film-head">
+      <h2>Portfolio</h2>
+      <a class="btn light-on-dark" href={url('/portfolio/')}>Alle Projekte</a>
     </div>
-    <p style="text-align:center; margin-top: clamp(40px, 5vw, 70px)"><a class="btn wide" href={url('/portfolio/')}>Mehr erfahren</a></p>
+    <FilmStrip projects={PROJECTS} />
   </section>
 
-  <section class="wrap" style="padding-bottom: clamp(80px, 10vw, 150px)">
+  <section class="section wrap">
     <div style="display:flex; justify-content:space-between; align-items:end; gap:30px; flex-wrap:wrap; margin-bottom: clamp(30px, 4vw, 56px)">
       <div><span class="label">Leistungen</span><h2 class="h-lg" style="margin-top:16px">Was ich fotografiere</h2></div>
       <a class="btn ghost" href={url('/leistungen/')}>Alle Leistungen</a>
     </div>
-    <div class="svc-list">
-      {SERVICE_PAGES.map((s, i) => (
+    <div class="svc-list" data-svc>
+      {SERVICE_PAGES.map((s) => (
         <a class="svc-row" href={url(s.href)}>
-          <span class="n">0{i + 1}</span>
           <h3>{s.title}</h3>
           <p>{s.short}</p>
           <span class="arr" aria-hidden="true">→</span>
+          <span class="svc-photo" aria-hidden="true"><Img src={SERVICE_IMAGES[s.slug].src} alt="" widths={[480, 800]} sizes="300px" /></span>
         </a>
       ))}
     </div>
@@ -77,7 +73,7 @@ const ctaImg = PORTFOLIO[11].src;
         <span class="label">Über mich</span>
         <h2 class="h-lg" style="margin:16px 0 26px">Hallo, ich bin Sven</h2>
         <p class="lead">Seit {SITE.since} fotografiere ich mit grosser Leidenschaft. Am liebsten Menschen, Events, Fahrzeuge und Sportanlässe – echte Momente, die auch Jahre später noch Emotionen wecken.</p>
-        <p class="muted">Hochzeiten, Rettungsschwimmer-Wettkämpfe, Berufsmessen, Portrait- und Eventshootings – und regelmässig begleite ich eine Band an ihren Auftritten.</p>
+        <p class="muted">Rettungsschwimmer-Wettkämpfe, Berufsmessen, Portrait- und Eventshootings – und regelmässig begleite ich eine Band an ihren Auftritten.</p>
         <a class="btn ghost" href={url('/uber-mich/')} style="margin-top:14px">Mehr über mich</a>
       </div>
     </div>
@@ -86,7 +82,7 @@ const ctaImg = PORTFOLIO[11].src;
   <section class="wrap" style="padding-bottom: clamp(80px, 10vw, 150px)">
     <span class="label">Region</span>
     <h2 class="h-lg" style="margin:16px 0 26px">Fotograf im Aargau</h2>
-    <p class="lead" style="max-width: 44em">Sven Rohr Fotografie ist in {SITE.city} bei Brugg zu Hause, mitten im Kanton Aargau. Von hier aus fotografiere ich in Brugg, Lenzburg, Baden, Aarau, Wildegg und Schinznach. Für Hochzeiten, Events und Projekte bin ich in der ganzen Schweiz unterwegs.</p>
+    <p class="lead" style="max-width: 44em">Sven Rohr Fotografie ist in {SITE.city} bei Brugg zu Hause, mitten im Kanton Aargau. Von hier aus fotografiere ich in Brugg, Lenzburg, Baden, Aarau, Wildegg und Schinznach. Für Events und Projekte bin ich in der ganzen Schweiz unterwegs.</p>
     <div style="border-top: 1px solid var(--line); margin-top: 40px">
       {FAQ.slice(0, 4).map((f) => <details class="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}
     </div>
@@ -104,3 +100,16 @@ const ctaImg = PORTFOLIO[11].src;
     </div>
   </section>
 </Layout>
+<script>
+  // Leistungen: Foto folgt dem Mauszeiger
+  const list = document.querySelector<HTMLElement>('[data-svc]');
+  if (list && matchMedia('(hover: hover) and (min-width: 901px)').matches) {
+    list.addEventListener('pointermove', (e) => {
+      const row = (e.target as HTMLElement).closest<HTMLElement>('.svc-row');
+      if (!row) return;
+      const r = row.getBoundingClientRect();
+      row.style.setProperty('--x', `${e.clientX - r.left}px`);
+      row.style.setProperty('--y', `${e.clientY - r.top}px`);
+    });
+  }
+</script>

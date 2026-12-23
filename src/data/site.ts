@@ -3,7 +3,7 @@ export const SITE = {
   person: 'Sven Rohr',
   tagline: 'Dein Fotograf für deine Momente',
   description:
-    'Sven Rohr – Fotograf aus Scherz im Kanton Aargau. Portrait-, Hochzeits-, Event-, Sport-, Konzert- und Fahrzeugfotografie in Brugg, Lenzburg, Baden, Aarau und der ganzen Schweiz.',
+    'Sven Rohr – Fotograf aus Scherz im Kanton Aargau. Portrait-, Event-, Sport-, Konzert- und Fahrzeugfotografie in Brugg, Lenzburg, Baden, Aarau und der ganzen Schweiz.',
   email: 'svenrohr-fotografie@gmx.ch',
   street: 'Hinterdorfstrasse 259',
   zip: '5246',
@@ -23,12 +23,6 @@ export const SERVICES = [
     title: 'Portraitfotografie',
     short: 'Natürliche Portraits, Business-Headshots und Paarshootings – draussen in der Natur oder on location.',
     text: 'Ob Bewerbungsfoto, Business-Portrait für LinkedIn, Paarshooting oder ein persönliches Outdoor-Shooting in den Bergen: Ich nehme mir Zeit, damit du dich vor der Kamera wohlfühlst und Bilder entstehen, die wirklich nach dir aussehen.',
-  },
-  {
-    slug: 'hochzeit',
-    title: 'Hochzeitsfotografie',
-    short: 'Ehrliche Reportage eures Tages – von den Vorbereitungen bis zum Fest.',
-    text: 'Ich begleite euren Hochzeitstag unaufdringlich und halte echte Emotionen fest: die Trauung, die Gratulationen, das Paarshooting und die Party. Bilder, die euch auch in vielen Jahren noch berühren.',
   },
   {
     slug: 'event',
@@ -59,11 +53,11 @@ export const SERVICES = [
 export const FAQ = [
   {
     q: 'Wo bist du als Fotograf tätig?',
-    a: 'Ich wohne in Scherz (Kanton Aargau) und fotografiere vor allem in der Region Brugg, Lenzburg, Baden, Aarau und Wildegg. Für Hochzeiten, Events und Projekte bin ich auch in der ganzen Schweiz unterwegs.',
+    a: 'Ich wohne in Scherz (Kanton Aargau) und fotografiere vor allem in der Region Brugg, Lenzburg, Baden, Aarau und Wildegg. Für Events und Projekte bin ich auch in der ganzen Schweiz unterwegs.',
   },
   {
     q: 'Welche Arten von Shootings bietest du an?',
-    a: 'Portraits und Business-Headshots, Paarshootings, Hochzeiten, Events und Firmenanlässe, Sportanlässe, Konzerte und Bands sowie Fahrzeugfotografie.',
+    a: 'Portraits und Business-Headshots, Paarshootings, Events und Firmenanlässe, Sportanlässe, Konzerte und Bands sowie Fahrzeugfotografie.',
   },
   {
     q: 'Wie kann ich ein Shooting buchen?',
