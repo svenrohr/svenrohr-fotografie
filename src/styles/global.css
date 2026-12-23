@@ -147,18 +147,19 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; text-transform: uppe
 
 /* Footer */
 .site-footer { background: var(--maroon); color: #f3e6e3; margin-top: clamp(80px, 10vw, 150px); padding-top: clamp(50px, 6vw, 80px); overflow: hidden; }
-.foot-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr .8fr; gap: 30px; padding-bottom: 50px; }
-.foot-top h4 { margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #c9a9a2; }
-.foot-top a, .foot-top p { display: block; margin: 0 0 10px; font-size: 15px; color: #f3e6e3; }
-.foot-top a:hover { color: #fff; text-decoration: underline; }
-.foot-top .logo-w img { height: 34px; width: auto; filter: invert(1); margin-bottom: 18px; }
+.foot-top { display: grid; grid-template-columns: 1fr auto auto; gap: 40px clamp(50px, 8vw, 130px); padding-bottom: clamp(50px, 6vw, 80px); }
+.foot-top h2 { margin: 0 0 16px; font-size: 24px; color: #fff; }
+.foot-top nav > a, .foot-contact p { display: block; margin: 0; padding: 5px 0; font-size: 16px; color: #ecd9d5; }
+.foot-top a:hover, .foot-legal a:hover { color: #fff; text-decoration: underline; }
+.foot-mail { display: inline-block; font-size: clamp(20px, 2.3vw, 32px); font-weight: 500; line-height: 1.2; color: #fff; margin-bottom: 10px; }
+.foot-legal { display: flex; gap: 24px; }
 .socials { display: flex; gap: 10px; margin-top: 18px; }
 .socials a { width: 42px; height: 42px; border: 1px solid #c9a9a2; border-radius: 10px; display: grid; place-items: center; transition: background .25s; margin: 0; }
 .socials a:hover { background: #fff; color: var(--maroon); text-decoration: none; }
 .socials svg { width: 18px; height: 18px; }
-.foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 18px 0; border-top: 1px solid rgba(255,255,255,.15); font-size: 13px; color: #c9a9a2; }
+.foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 18px 0; border-top: 1px solid rgba(255,255,255,.15); font-size: 14px; color: #d9bfb9; }
 .footer-giant { font-family: var(--display); text-transform: uppercase; color: #fff; margin: 10px 0 -1.5vw; }
-@media (max-width: 800px) { .foot-top { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) { .foot-top { grid-template-columns: auto 1fr; gap: 40px; } .foot-contact { grid-column: 1 / -1; } }
 
 /* Subpages */
 .page-head { padding-block: clamp(50px, 7vw, 100px) clamp(30px, 4vw, 60px); }
