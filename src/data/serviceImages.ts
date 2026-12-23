@@ -7,7 +7,7 @@ const p = (n: number) => ({ src: PORTFOLIO[n - 1].src, alt: PORTFOLIO[n - 1].alt
 export const SERVICE_IMAGES: Record<string, { src: ImageMetadata; alt: string }> = {
   portrait: p(70),
   event: p(22),
-  sport: p(65),
+  sport: p(63),
   konzert: { src: hero, alt: 'Sven Rohr fotografiert an einem Event – Konzert- und Eventfotografie' },
   fahrzeug: { src: carGreen, alt: 'Grüner VW Golf am Car-Event – Fahrzeugfotografie von Sven Rohr' },
 };

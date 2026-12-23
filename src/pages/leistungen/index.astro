@@ -13,14 +13,14 @@ const list = {
 };
 import ServiceStack from '../../components/ServiceStack.astro';
 import Poster from '../../components/Poster.astro';
-import ruecken from '../../assets/frei/ruecken.webp';
+import business from '../../assets/frei/business.webp';
 ---
 <Layout
   title="Leistungen – Fotograf im Aargau"
   description="Fotograf im Aargau: Portraitfotografie, Business-Headshots, Event- und Firmenfotografie, Sport-, Konzert- und Fahrzeugfotografie in Brugg, Lenzburg, Baden und Aarau."
   schema={[list]}
 >
-  <Poster word={['Leis', 'tungen.']} duo={['Fotograf', 'im Aargau']} img={ruecken} alt="Sven Rohr fotografiert, von hinten gesehen" h={128} top={17} shift="-46%" mobile="62vw"
+  <Poster word={['Leis', 'tungen.']} duo={['Fotograf', 'im Aargau']} img={business} alt="Business-Portrait eines Mannes im Sakko" side="right" align="left" h={152} top={20} shift="-80%" mobile="125vw"
     title={['Was ich', 'fotografiere']} text="Für Privatpersonen, Paare, Vereine und Unternehmen." strong="Brugg, Lenzburg, Baden, Aarau" />
   <div class="crumb-bar"><Breadcrumb items={[{ label: 'Leistungen', href: '/leistungen/' }]} />
     <p class="statement">Fotograf aus {SITE.city} für Privatpersonen, Paare, Vereine und Unternehmen: in Brugg, Lenzburg, Baden, Aarau und in der ganzen Schweiz.</p>

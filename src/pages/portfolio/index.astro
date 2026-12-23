@@ -12,7 +12,7 @@ const gallery = {
 };
 import ProjectGrid from '../../components/ProjectGrid.astro';
 import Poster from '../../components/Poster.astro';
-import start from '../../assets/frei/start.webp';
+import silbergolf from '../../assets/frei/silbergolf.webp';
 ---
 <Layout
   title="Portfolio – Fotografie aus dem Aargau"
@@ -20,7 +20,7 @@ import start from '../../assets/frei/start.webp';
   image={PROJECTS[0].cover.src}
   schema={[gallery]}
 >
-  <Poster word={['Port', 'folio.']} duo={['Sven', 'Rohr']} img={start} alt="Schwimmer schlägt am Beckenrand an" h={124} top={13} shift="-42%" mobile="88vw"
+  <Poster word={['Port', 'folio.']} duo={['Sven', 'Rohr']} img={silbergolf} alt="Silberner VW Golf mit BBS-Felgen, freigestellt" side="right" align="left" h={94} top={20} mobile="96vw"
     title={['Seit', '2020']} text="Sport, Portraits, Fahrzeuge, Landschaften und Städte." strong={`${PROJECTS.length} Projekte`} />
   <div class="crumb-bar"><Breadcrumb items={[{ label: 'Portfolio', href: '/portfolio/' }]} /></div>
   <ProjectGrid projects={PROJECTS} />
